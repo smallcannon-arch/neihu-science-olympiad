@@ -1,0 +1,639 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>九降風之塔闖關站</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 版型：講述式做法教學。上方版次標籤＋四個分頁；「做法」一次講一步，大圖＋要點＋注意＋做到了才往下 */
+:root{
+  --bg:#f7f4ef; --card:#ffffff; --fg:#2a2420; --muted:#6d625a; --line:#e4dbd1;
+  --paper:#a04000; --paper-soft:#fbe8d8; --thread:#1f6fb2; --thread-soft:#e3eef8;
+  --ok:#2e7d4f; --ok-soft:#e3f2e8; --warn:#b45309; --warn-soft:#fdf0e1; --old:#7a6f66; --old-soft:#ece7e1;
+  --fig:#ffffff;
+  --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1b1714; --card:#26201c; --fg:#f2ebe4; --muted:#bcaea2; --line:#3d342d;
+  --paper:#f0a46a; --paper-soft:#3a2a1f; --thread:#7db7ea; --thread-soft:#1f2c38; --ok:#6fcf97; --ok-soft:#1d3226; --warn:#f6ad55; --warn-soft:#3a2c1a; --old:#b3a79c; --old-soft:#332c27; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1b1714; --card:#26201c; --fg:#f2ebe4; --muted:#bcaea2; --line:#3d342d;
+  --paper:#f0a46a; --paper-soft:#3a2a1f; --thread:#7db7ea; --thread-soft:#1f2c38; --ok:#6fcf97; --ok-soft:#1d3226; --warn:#f6ad55; --warn-soft:#3a2c1a; --old:#b3a79c; --old-soft:#332c27; color-scheme:dark}
+html,body{background:var(--bg)}
+[hidden]{display:none!important}
+body{color:var(--fg);font-family:var(--font);font-size:21px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1180px;margin:0 auto}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
+nav button{font:inherit;font-size:19px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);min-height:52px;cursor:pointer}
+nav button[aria-current="true"]{background:var(--paper);border-color:var(--paper);color:var(--card)}
+.ver{display:flex;flex-wrap:wrap;border:2px solid var(--fg);border-radius:12px;overflow:hidden;margin-right:6px}
+.ver button{border:0;border-radius:0;min-height:48px;font-weight:700;font-size:17px;line-height:1.3;text-align:left;background:var(--card);color:var(--fg)}
+.ver button small{display:block;font-weight:400;font-size:14px}
+.ver button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.vbar{margin-top:14px;padding:12px 16px;border-radius:12px;font-weight:700;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.vbar.new{background:var(--ok-soft);color:var(--ok)}
+.vbar.old{background:var(--old-soft);color:var(--old)}
+.vbar button{font:inherit;font-size:17px;padding:6px 14px;border-radius:10px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;min-height:40px}
+h1{font-size:34px;margin:22px 0 6px;text-wrap:balance}
+h2{font-size:28px;margin:22px 0 10px;text-wrap:balance}
+h3{font-size:22px;margin:0 0 6px}
+p{margin:0 0 10px;max-width:60ch}
+.lead{color:var(--muted)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.paper{background:var(--paper-soft);border-color:transparent}
+.thread{background:var(--thread-soft);border-color:transparent}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+ol,ul{margin:0;padding-left:1.3em} li{margin:6px 0}
+.btn{font:inherit;font-weight:700;font-size:22px;padding:14px 26px;border-radius:12px;border:2px solid var(--paper);background:var(--paper);color:var(--card);min-height:60px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--paper)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+.tag{display:inline-block;font-size:16px;padding:2px 10px;border-radius:99px;background:var(--paper-soft);color:var(--paper);font-weight:700}
+/* 做法：一步一頁 */
+.mats{display:flex;gap:10px 24px;flex-wrap:wrap;font-weight:700}
+.mats span b{color:var(--paper)}
+.dots{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.dots button{font:inherit;font-size:18px;font-weight:700;min-width:52px;min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.dots button[aria-current="true"]{border-color:var(--paper);background:var(--paper);color:var(--card)}
+.stepcard{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:820px){.stepcard{grid-template-columns:1fr}}
+.fig{background:var(--fig);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;justify-content:center}
+.fig svg{width:100%;height:auto;max-height:460px}
+.fig svg text{font-family:var(--font)}
+.stepno{font-size:18px;font-weight:700;color:var(--muted)}
+.stepcard h2{margin-top:2px;font-size:32px}
+.points li{font-size:23px}
+.note{background:var(--warn-soft);border-radius:12px;padding:12px 16px;margin-top:14px}
+.note b{color:var(--warn)}
+.teambox{background:var(--thread-soft);border-radius:12px;padding:12px 16px;margin-top:12px;display:grid;gap:6px}
+.teambox b{color:var(--thread)}
+.done{background:var(--ok-soft);border-radius:12px;padding:12px 16px;margin-top:12px}
+.done b{color:var(--ok)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+/* 常見問題 */
+.faq{display:grid;gap:12px}
+.faq .box h3{color:var(--paper)}
+/* 計時 */
+.timer{font-variant-numeric:tabular-nums;font-size:96px;font-weight:800;line-height:1;letter-spacing:.02em}
+.timer.late{color:var(--warn)}
+/* 版次對照 */
+.motto{font-size:26px;font-weight:800;line-height:1.4;margin:0 0 8px}
+.tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table.cmpt{border-collapse:collapse;width:100%;min-width:560px}
+.cmpt th,.cmpt td{padding:14px 16px;vertical-align:top;border-bottom:1px solid var(--line);text-align:left;min-width:220px}
+.cmpt th:first-child,.cmpt td:first-child{min-width:90px;width:90px;font-weight:700;font-size:21px;background:var(--bg)}
+.cmpt thead th{font-size:19px;background:var(--bg)}
+.cmpt td.old{background:var(--old-soft)}
+.cmpt td.latest{background:var(--ok-soft)}
+.cmpt .found{display:block;margin-top:8px;font-size:17px;color:var(--muted)}
+.cmpt .found b{color:var(--paper)}
+.cmpt tr:last-child td{border-bottom:0}
+.pick{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}
+.pick select{font:inherit;font-size:19px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);min-height:48px}
+.pics2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.pics2 figure{margin:0}
+.pics2 figcaption{font-weight:700;margin-bottom:6px}
+:focus-visible{outline:3px solid var(--thread);outline-offset:2px}
+@media (prefers-reduced-motion: no-preference){.anim{animation:in .2s ease}}
+@keyframes in{from{opacity:.6}to{opacity:1}}
+</style>
+
+<div class="wrap">
+<nav id="nav" aria-label="闖關站">
+  <div class="ver" id="verTabs" role="group" aria-label="版次"></div>
+  <button data-v="make" aria-current="true">做法</button>
+  <button data-v="faq">常見問題</button>
+  <button data-v="timer">計時</button>
+  <button data-v="compare">版次對照</button>
+</nav>
+
+<div id="vbar" class="vbar new"></div>
+
+<!-- 做法 -->
+<section class="view" id="v-make">
+  <h1 id="makeTitle">九降風之塔</h1>
+  <div class="box paper" style="margin-top:10px">
+    <p style="margin:0 0 6px"><b>任務：</b>只用紙和棉線，蓋一座自己站好的塔，塔頂放乒乓球，吹風也不倒。規則沒有規定高度，先站穩，再求高。15分鐘內完成，不能用膠帶、膠水、釘書機。</p>
+    <div class="mats" id="mats"></div>
+  </div>
+  <div id="makeBody"></div>
+</section>
+
+<!-- 常見問題 -->
+<section class="view" id="v-faq" hidden>
+  <h2>做的時候出問題，照這裡改</h2>
+  <p class="lead">一次只改一個地方，改完再吹一次。</p>
+  <div class="faq" id="faqList"></div>
+</section>
+
+<!-- 計時 -->
+<section class="view" id="v-timer" hidden>
+  <h2>計時：15分鐘</h2>
+  <p class="lead">做法都會了，就計時做一次。剩2分鐘時大家停手，讓測試員量高度、放球。</p>
+  <div class="box" style="text-align:center">
+    <div class="timer" id="clock">15:00</div>
+    <p id="phase" class="lead" style="margin:10px auto 16px">按「開始」</p>
+    <div class="row" style="justify-content:center"><button class="btn" id="tStart">開始</button><button class="btn ghost" id="tReset">重設</button></div>
+  </div>
+</section>
+
+<!-- 版次對照 -->
+<section class="view" id="v-compare" hidden>
+  <h2>版次對照：為什麼要改？</h2>
+  <div class="box paper">
+    <p class="motto">紙上想得通，不代表做得出來。</p>
+    <p>第1版是照「科學道理」設計的：三角形最穩、重的放下面、用線拉住。道理都對，可是換成70磅的紙、15分鐘、不能黏，很多步驟做不出來。之後每一版只留下做得出來的方法。先做出站得住的塔，拿到基本分，再求高、求穩。</p>
+  </div>
+  <div id="cmpPick" class="pick" hidden></div>
+  <div class="tscroll" style="margin-top:16px"><table class="cmpt" id="cmpTable"></table></div>
+  <p class="lead" style="margin-top:8px">標「實測」的是真的做過、看到的結果；沒標的是推想，還要再試。</p>
+  <h2>各版改版紀錄</h2>
+  <div class="grid" id="logs"></div>
+  <h2>各版的圖放在一起看</h2>
+  <div class="pics2" id="cmpPics"></div>
+</section>
+</div>
+
+<!-- 第2版各步驟的圖（取自做法圖卡） -->
+<template id="f-hero"><svg viewBox="0 0 720 970">
+      <line x1="40" y1="860" x2="700" y2="860" stroke="#6b7280" stroke-width="4"/>
+      <!-- 高度尺 -->
+      <g stroke="#4a5563" stroke-width="3">
+        <line x1="70" y1="860" x2="70" y2="215"/>
+        <line x1="56" y1="260" x2="84" y2="260"/>
+        <line x1="56" y1="215" x2="84" y2="215"/>
+        <line x1="56" y1="860" x2="84" y2="860"/>
+      </g>
+      <line x1="84" y1="260" x2="320" y2="260" stroke="#4a5563" stroke-width="2" stroke-dasharray="8 7"/>
+      <text x="92" y="250" font-size="25" font-weight="700" fill="#1d2733">交叉點 30公分</text>
+      <text x="92" y="207" font-size="25" fill="#4a5563">塔尖約 33公分</text>
+      <text x="40" y="560" font-size="24" fill="#4a5563" transform="rotate(-90 40 560)" text-anchor="middle">直立的A4紙差不多這麼高</text>
+
+      <!-- 後腳（淡色） -->
+      <g stroke-linecap="round">
+        <line x1="360" y1="836" x2="360" y2="228" stroke="#c98a55" stroke-width="22"/>
+        <line x1="360" y1="836" x2="360" y2="228" stroke="#f3c08f" stroke-width="16"/>
+        <line x1="372" y1="826" x2="372" y2="290" stroke="#c98a55" stroke-width="22"/>
+        <line x1="372" y1="826" x2="372" y2="290" stroke="#f3c08f" stroke-width="16"/>
+        <line x1="360" y1="228" x2="360" y2="196" stroke="#f3c08f" stroke-width="16"/>
+      </g>
+
+      <circle cx="360" cy="168" r="40" fill="#fff" stroke="#1d2733" stroke-width="4"/>
+      <text x="360" y="177" font-size="22" text-anchor="middle" fill="#1d2733">球</text>
+
+      <!-- 前腳：每隻腳兩根紙管並排 -->
+      <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <line x1="225" y1="842" x2="366" y2="290" stroke="#9a4f12" stroke-width="22"/>
+        <line x1="225" y1="842" x2="366" y2="290" stroke="#e8893a" stroke-width="16"/>
+        <polyline points="213,850 360,260 368,228 398,200" stroke="#9a4f12" stroke-width="22"/>
+        <polyline points="213,850 360,260 368,228 398,200" stroke="#e8893a" stroke-width="16"/>
+        <line x1="495" y1="842" x2="354" y2="290" stroke="#9a4f12" stroke-width="22"/>
+        <line x1="495" y1="842" x2="354" y2="290" stroke="#e8893a" stroke-width="16"/>
+        <polyline points="507,850 360,260 352,228 322,200" stroke="#9a4f12" stroke-width="22"/>
+        <polyline points="507,850 360,260 352,228 322,200" stroke="#e8893a" stroke-width="16"/>
+      </g>
+
+      <!-- 兩根併一隻腳的綁線 -->
+      <g stroke="#1f6fb2" stroke-width="5">
+        <g transform="translate(235 770) rotate(14)"><line x1="-22" y1="-6" x2="22" y2="-6"/><line x1="-22" y1="2" x2="22" y2="2"/><line x1="-22" y1="10" x2="22" y2="10"/></g>
+        <g transform="translate(340 360) rotate(14)"><line x1="-22" y1="-6" x2="22" y2="-6"/><line x1="-22" y1="2" x2="22" y2="2"/><line x1="-22" y1="10" x2="22" y2="10"/></g>
+        <g transform="translate(485 770) rotate(-14)"><line x1="-22" y1="-6" x2="22" y2="-6"/><line x1="-22" y1="2" x2="22" y2="2"/><line x1="-22" y1="10" x2="22" y2="10"/></g>
+        <g transform="translate(380 360) rotate(-14)"><line x1="-22" y1="-6" x2="22" y2="-6"/><line x1="-22" y1="2" x2="22" y2="2"/><line x1="-22" y1="10" x2="22" y2="10"/></g>
+      </g>
+
+      <!-- 頭部綁線（繞圈＋從縫中繞緊） -->
+      <g stroke="#1f6fb2" stroke-width="5" stroke-linecap="round" fill="none">
+        <line x1="334" y1="248" x2="386" y2="260"/>
+        <line x1="334" y1="258" x2="386" y2="270"/>
+        <line x1="334" y1="268" x2="386" y2="280"/>
+        <path d="M352 236 L368 292"/>
+        <path d="M368 236 L352 292"/>
+      </g>
+
+      <!-- 紙團腳 -->
+      <g fill="#fbe3c8" stroke="#9a4f12" stroke-width="4">
+        <ellipse cx="366" cy="826" rx="30" ry="24" opacity="0.75"/>
+        <ellipse cx="218" cy="834" rx="38" ry="28"/>
+        <ellipse cx="502" cy="834" rx="38" ry="28"/>
+      </g>
+      <!-- 腳鍊 -->
+      <line x1="244" y1="740" x2="476" y2="740" stroke="#1f6fb2" stroke-width="5"/>
+      <polyline points="244,740 366,728 476,740" stroke="#1f6fb2" stroke-width="4" stroke-dasharray="9 7" fill="none"/>
+
+      <!-- 標註 -->
+      <g font-size="26" fill="#1d2733">
+        <line x1="410" y1="196" x2="470" y2="150" stroke="#4a5563" stroke-width="2"/>
+        <text x="476" y="146" font-weight="700">⑤ 塔尖往外彎</text>
+        <text x="476" y="178" fill="#4a5563">像花瓣，托住球</text>
+
+        <line x1="392" y1="272" x2="470" y2="296" stroke="#4a5563" stroke-width="2"/>
+        <text x="476" y="296" font-weight="700" fill="#1f6fb2">⑤ 頭：長線綁緊</text>
+        <text x="476" y="328" fill="#4a5563">繞圈＋從縫中繞</text>
+
+        <line x1="400" y1="368" x2="470" y2="410" stroke="#4a5563" stroke-width="2"/>
+        <text x="476" y="414" font-weight="700">② 一隻腳＝</text>
+        <text x="476" y="446" font-weight="700">兩根紙管</text>
+        <text x="476" y="478" fill="#4a5563">兩端短線綁3圈</text>
+
+        <line x1="440" y1="600" x2="500" y2="600" stroke="#4a5563" stroke-width="2"/>
+        <text x="506" y="596" font-weight="700">① 紙管6根</text>
+        <text x="506" y="628" fill="#4a5563">一張紙沿長邊捲</text>
+
+        <line x1="470" y1="740" x2="520" y2="690" stroke="#4a5563" stroke-width="2"/>
+        <text x="526" y="676" font-weight="700" fill="#1f6fb2">④ 腳鍊</text>
+        <text x="526" y="708" fill="#4a5563">線圍成三角形</text>
+
+        <line x1="546" y1="820" x2="572" y2="806" stroke="#4a5563" stroke-width="2"/>
+        <text x="578" y="804" font-weight="700" fill="#9a4f12">③ 紙團腳</text>
+        <text x="578" y="836" fill="#4a5563">加重、不滑</text>
+      </g>
+      <g stroke="#4a5563" stroke-width="3">
+        <line x1="218" y1="900" x2="502" y2="900"/>
+        <line x1="218" y1="886" x2="218" y2="914"/>
+        <line x1="502" y1="886" x2="502" y2="914"/>
+      </g>
+      <text x="360" y="948" font-size="27" font-weight="700" text-anchor="middle" fill="#1d2733">腳和腳距離15公分（A4長邊對摺）</text>
+    </svg></template>
+<template id="f-1"><svg viewBox="0 0 420 222">
+        <rect x="40" y="20" width="300" height="130" fill="#fff" stroke="#4a5563" stroke-width="3"/>
+        <text x="190" y="80" font-size="22" text-anchor="middle" fill="#4a5563">一張A4（橫放）</text>
+        <path d="M360 140 C385 110 380 70 360 45" stroke="#1d2733" stroke-width="4" fill="none"/>
+        <path d="M360 45 l-3 18 l15 -9 z" fill="#1d2733"/>
+        <rect x="40" y="168" width="300" height="26" rx="13" fill="#e8893a" stroke="#9a4f12" stroke-width="3"/>
+        <text x="190" y="188" font-size="20" text-anchor="middle" fill="#fff" font-weight="700">從長邊往上捲</text>
+        <text x="190" y="218" font-size="19" text-anchor="middle" fill="#4a5563">長約30公分</text>
+      </svg></template>
+<template id="f-2"><svg viewBox="0 0 420 222">
+        <rect x="16" y="70" width="330" height="30" rx="15" fill="#e8893a" stroke="#9a4f12" stroke-width="3"/>
+        <rect x="74" y="104" width="330" height="30" rx="15" fill="#e8893a" stroke="#9a4f12" stroke-width="3"/>
+        <g stroke="#1f6fb2" stroke-width="5">
+          <line x1="96" y1="62" x2="96" y2="142"/><line x1="106" y1="62" x2="106" y2="142"/><line x1="116" y1="62" x2="116" y2="142"/>
+          <line x1="300" y1="62" x2="300" y2="142"/><line x1="310" y1="62" x2="310" y2="142"/><line x1="320" y1="62" x2="320" y2="142"/>
+        </g>
+        <g stroke="#b3261e" stroke-width="3">
+          <line x1="16" y1="40" x2="74" y2="40"/><line x1="16" y1="30" x2="16" y2="50"/><line x1="74" y1="30" x2="74" y2="50"/>
+        </g>
+        <text x="84" y="46" font-size="20" font-weight="700" fill="#b3261e">兩指寬</text>
+        <text x="210" y="180" font-size="21" text-anchor="middle" font-weight="700" fill="#1f6fb2">兩端各綁3圈</text>
+        <text x="210" y="208" font-size="19" text-anchor="middle" fill="#4a5563">一隻腳約34公分</text>
+      </svg></template>
+<template id="f-3"><svg viewBox="0 0 420 222">
+        <rect x="20" y="150" width="150" height="56" fill="#fff" stroke="#7b8490" stroke-width="3"/>
+        <line x1="95" y1="10" x2="95" y2="170" stroke="#9a4f12" stroke-width="26" stroke-linecap="round"/>
+        <line x1="95" y1="10" x2="95" y2="170" stroke="#e8893a" stroke-width="20" stroke-linecap="round"/>
+        <text x="95" y="198" font-size="19" text-anchor="middle" fill="#4a5563">一張紙</text>
+        <path d="M188 110 h46" stroke="#1d2733" stroke-width="4"/>
+        <path d="M234 100 l16 10 l-16 10 z" fill="#1d2733"/>
+        <line x1="330" y1="10" x2="330" y2="140" stroke="#9a4f12" stroke-width="26" stroke-linecap="round"/>
+        <line x1="330" y1="10" x2="330" y2="140" stroke="#e8893a" stroke-width="20" stroke-linecap="round"/>
+        <path d="M300 128 Q330 118 360 128 Q392 150 384 182 Q372 212 330 212 Q288 212 276 182 Q268 150 300 128 z" fill="#fbe3c8" stroke="#9a4f12" stroke-width="4"/>
+        <g stroke="#1f6fb2" stroke-width="5"><line x1="312" y1="112" x2="348" y2="112"/><line x1="312" y1="121" x2="348" y2="121"/></g>
+        <text x="372" y="100" font-size="20" font-weight="700" fill="#1f6fb2">綁3圈</text>
+        <text x="330" y="176" font-size="20" text-anchor="middle" font-weight="700" fill="#9a4f12">紙團</text>
+      </svg></template>
+<template id="f-4"><svg viewBox="0 0 420 222">
+        <text x="16" y="28" font-size="20" fill="#4a5563">從上面往下看</text>
+        <polygon points="210,30 112,196 308,196" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+        <g stroke="#9a4f12" stroke-width="3" fill="#fbe3c8">
+          <circle cx="210" cy="30" r="16"/><circle cx="112" cy="196" r="16"/><circle cx="308" cy="196" r="16"/>
+        </g>
+        <text x="210" y="186" font-size="21" text-anchor="middle" font-weight="700" fill="#1d2733">15</text>
+        <text x="140" y="110" font-size="21" text-anchor="end" font-weight="700" fill="#1d2733">15</text>
+        <text x="280" y="110" font-size="21" font-weight="700" fill="#1d2733">15</text>
+        <rect x="336" y="60" width="62" height="88" fill="#fff" stroke="#4a5563" stroke-width="3"/>
+        <line x1="336" y1="104" x2="398" y2="104" stroke="#4a5563" stroke-width="2" stroke-dasharray="6 5"/>
+        <text x="367" y="176" font-size="18" text-anchor="middle" fill="#4a5563">A4長邊</text>
+        <text x="367" y="198" font-size="18" text-anchor="middle" fill="#4a5563">對摺＝15</text>
+      </svg></template>
+<template id="f-5"><svg viewBox="0 0 420 222">
+        <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <polyline points="210,214 210,120 210,72" stroke="#c98a55" stroke-width="26"/>
+          <polyline points="210,214 210,120 210,72" stroke="#f3c08f" stroke-width="20"/>
+        </g>
+        <circle cx="210" cy="62" r="44" fill="#fff" stroke="#1d2733" stroke-width="4"/>
+        <text x="210" y="71" font-size="24" text-anchor="middle" fill="#1d2733">球</text>
+        <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <polyline points="120,214 210,140 230,110 282,82" stroke="#9a4f12" stroke-width="26"/>
+          <polyline points="120,214 210,140 230,110 282,82" stroke="#e8893a" stroke-width="20"/>
+          <polyline points="300,214 210,140 190,110 138,82" stroke="#9a4f12" stroke-width="26"/>
+          <polyline points="300,214 210,140 190,110 138,82" stroke="#e8893a" stroke-width="20"/>
+        </g>
+        <g stroke="#1f6fb2" stroke-width="5" stroke-linecap="round" fill="none">
+          <line x1="182" y1="138" x2="238" y2="150"/><line x1="182" y1="150" x2="238" y2="162"/>
+          <path d="M196 124 L224 172"/><path d="M224 124 L196 172"/>
+        </g>
+        <text x="330" y="186" font-size="20" font-weight="700" fill="#1f6fb2">繞3圈＋</text>
+        <text x="330" y="210" font-size="20" font-weight="700" fill="#1f6fb2">從縫中繞</text>
+        <path d="M322 100 l26 -14" stroke="#b3261e" stroke-width="4"/>
+        <path d="M352 84 l-16 2 l8 10 z" fill="#b3261e"/>
+        <path d="M98 100 l-26 -14" stroke="#b3261e" stroke-width="4"/>
+        <path d="M68 84 l16 2 l-8 10 z" fill="#b3261e"/>
+        <text x="350" y="130" font-size="20" font-weight="700" text-anchor="middle" fill="#b3261e">往外彎</text>
+        <text x="70" y="130" font-size="20" font-weight="700" text-anchor="middle" fill="#b3261e">往外彎</text>
+      </svg></template>
+<template id="f-6"><svg viewBox="0 0 420 222">
+        <rect x="24" y="30" width="72" height="184" fill="#fff" stroke="#4a5563" stroke-width="3"/>
+        <text x="60" y="128" font-size="18" text-anchor="middle" fill="#4a5563">直立</text>
+        <text x="60" y="150" font-size="18" text-anchor="middle" fill="#4a5563">A4</text>
+        <line x1="96" y1="30" x2="196" y2="30" stroke="#b3261e" stroke-width="3" stroke-dasharray="7 6"/>
+        <g stroke-linecap="round" fill="none">
+          <polyline points="118,214 160,32 166,14" stroke="#e8893a" stroke-width="12"/>
+          <polyline points="202,214 160,32 154,14" stroke="#e8893a" stroke-width="12"/>
+        </g>
+        <line x1="148" y1="30" x2="172" y2="36" stroke="#1f6fb2" stroke-width="4"/>
+        <text x="300" y="26" font-size="19" text-anchor="middle" fill="#4a5563">擺法（從上面看）</text>
+        <g stroke="#1f6fb2" stroke-width="4" fill="none"><polygon points="330,62 330,170 396,116"/></g>
+        <g fill="#fbe3c8" stroke="#9a4f12" stroke-width="3"><circle cx="330" cy="62" r="13"/><circle cx="330" cy="170" r="13"/><circle cx="396" cy="116" r="13"/></g>
+        <g stroke="#4a5563" stroke-width="4">
+          <line x1="232" y1="90" x2="300" y2="90"/><line x1="232" y1="116" x2="300" y2="116"/><line x1="232" y1="142" x2="300" y2="142"/>
+        </g>
+        <path d="M300 82 l14 8 l-14 8 z M300 108 l14 8 l-14 8 z M300 134 l14 8 l-14 8 z" fill="#4a5563"/>
+        <text x="266" y="200" font-size="20" text-anchor="middle" font-weight="700" fill="#1d2733">風</text>
+      </svg></template>
+
+<!-- 第3版各步驟的圖（取自拉線紙筒塔圖卡） -->
+<template id="g-hero"><svg viewBox="0 0 720 970">
+      <!-- 三角底座（斜看）：A左前 B右前 C後 -->
+      <g stroke-linecap="round">
+        <line x1="70" y1="830" x2="630" y2="830" stroke="#9a4f12" stroke-width="20"/>
+        <line x1="70" y1="830" x2="630" y2="830" stroke="#e8893a" stroke-width="14"/>
+        <line x1="80" y1="846" x2="358" y2="680" stroke="#9a4f12" stroke-width="16"/>
+        <line x1="80" y1="846" x2="358" y2="680" stroke="#e8893a" stroke-width="10"/>
+        <line x1="322" y1="680" x2="620" y2="846" stroke="#9a4f12" stroke-width="16"/>
+        <line x1="322" y1="680" x2="620" y2="846" stroke="#e8893a" stroke-width="10"/>
+      </g>
+      <g stroke="#1f6fb2" stroke-width="4">
+        <path d="M98 818 l24 24 M122 818 l-24 24"/>
+        <path d="M578 818 l24 24 M602 818 l-24 24"/>
+        <path d="M328 680 l24 22 M352 680 l-24 22"/>
+      </g>
+      <!-- 後面那條拉線（在筒後） -->
+      <line x1="340" y1="270" x2="340" y2="690" stroke="#1f6fb2" stroke-width="3.5"/>
+      <!-- 筒身：兩段 -->
+      <rect x="290" y="210" width="100" height="300" fill="#e8893a" stroke="#9a4f12" stroke-width="5"/>
+      <rect x="290" y="210" width="28" height="300" fill="#f3a967"/>
+      <rect x="290" y="500" width="100" height="300" fill="#e8893a" stroke="#9a4f12" stroke-width="5"/>
+      <rect x="290" y="500" width="28" height="300" fill="#f3a967"/>
+      <!-- 接口套紙 -->
+      <rect x="280" y="460" width="120" height="90" fill="#f3c08f" stroke="#9a4f12" stroke-width="4"/>
+      <!-- 筒的綁線 -->
+      <g stroke="#1f6fb2" stroke-width="6">
+        <line x1="284" y1="262" x2="396" y2="262"/><line x1="284" y1="274" x2="396" y2="274"/>
+        <line x1="274" y1="470" x2="406" y2="470"/><line x1="274" y1="540" x2="406" y2="540"/>
+        <line x1="284" y1="700" x2="396" y2="700"/>
+        <line x1="284" y1="780" x2="396" y2="780"/>
+      </g>
+      <!-- 筒底綁到框 -->
+      <g stroke="#1f6fb2" stroke-width="3" fill="none">
+        <path d="M296 792 L230 830"/><path d="M384 792 L450 830"/>
+      </g>
+
+      <!-- 拉線：從上段綁線處拉到三個角 -->
+      <g stroke="#1f6fb2" stroke-width="3.5">
+        <line x1="290" y1="270" x2="110" y2="830"/>
+        <line x1="390" y1="270" x2="590" y2="830"/>
+      </g>
+
+      <!-- 筒口小紙團＋球 -->
+      <path d="M306 216 Q300 188 324 180 Q340 172 356 180 Q380 188 374 216 Z" fill="#fbe3c8" stroke="#9a4f12" stroke-width="4"/>
+      <circle cx="340" cy="136" r="46" fill="#fff" stroke="#1d2733" stroke-width="4"/>
+      <text x="340" y="145" font-size="24" text-anchor="middle" fill="#1d2733">球</text>
+
+      <!-- 標註 -->
+      <g font-size="26" fill="#1d2733">
+        <line x1="400" y1="268" x2="470" y2="228" stroke="#4a5563" stroke-width="2"/>
+        <text x="476" y="214" font-weight="700" fill="#1f6fb2">⑤ 拉線綁在上段</text>
+        <text x="476" y="246" fill="#4a5563">三條一樣緊</text>
+
+        <line x1="406" y1="500" x2="470" y2="420" stroke="#4a5563" stroke-width="2"/>
+        <text x="476" y="400" font-weight="700">③ 兩段筒接高</text>
+        <text x="476" y="432" fill="#4a5563">接口包一圈紙綁緊</text>
+
+        <line x1="420" y1="815" x2="520" y2="600" stroke="#4a5563" stroke-width="2"/>
+        <text x="526" y="586" font-weight="700" fill="#1f6fb2">④ 筒底綁在</text>
+        <text x="526" y="618" font-weight="700" fill="#1f6fb2">三角框上</text>
+
+        <text x="40" y="910" font-weight="700" fill="#9a4f12">②三角底座：角上交叉留尾巴</text>
+        <text x="40" y="944" fill="#4a5563">①底座棒 3 根：捲緊、壓扁</text>
+      </g>
+    </svg></template>
+<template id="g-1"><svg viewBox="0 0 420 222">
+        <rect x="30" y="30" width="200" height="120" fill="#fff" stroke="#4a5563" stroke-width="3"/>
+        <text x="130" y="96" font-size="21" text-anchor="middle" fill="#4a5563">A4（橫放）</text>
+        <path d="M244 90 h40" stroke="#1d2733" stroke-width="4"/>
+        <path d="M284 80 l16 10 l-16 10 z" fill="#1d2733"/>
+        <rect x="314" y="40" width="22" height="150" rx="11" fill="#e8893a" stroke="#9a4f12" stroke-width="3"/>
+        <rect x="364" y="40" width="34" height="150" fill="#e8893a" stroke="#9a4f12" stroke-width="3"/>
+        <g stroke="#1f6fb2" stroke-width="4"><line x1="360" y1="56" x2="402" y2="56"/><line x1="360" y1="174" x2="402" y2="174"/></g>
+        <text x="325" y="214" font-size="18" text-anchor="middle" fill="#4a5563">捲緊</text>
+        <text x="381" y="214" font-size="18" text-anchor="middle" fill="#4a5563">壓扁</text>
+        <text x="130" y="186" font-size="20" text-anchor="middle" font-weight="700" fill="#b3261e">躺著的要緊</text>
+      </svg></template>
+<template id="g-2"><svg viewBox="0 0 420 222">
+        <g stroke-linecap="round">
+          <line x1="40" y1="190" x2="290" y2="190" stroke="#e8893a" stroke-width="14"/>
+          <line x1="60" y1="204" x2="180" y2="20" stroke="#e8893a" stroke-width="14"/>
+          <line x1="150" y1="20" x2="270" y2="204" stroke="#e8893a" stroke-width="14"/>
+        </g>
+        <g stroke="#1f6fb2" stroke-width="3"><path d="M150 40 l30 30 M180 40 l-30 30"/></g>
+        <circle cx="165" cy="55" r="34" fill="none" stroke="#b3261e" stroke-width="3"/>
+        <!-- 放大圖 -->
+        <rect x="300" y="30" width="110" height="110" fill="#fff" stroke="#4a5563" stroke-width="2"/>
+        <line x1="306" y1="60" x2="404" y2="110" stroke="#e8893a" stroke-width="16"/>
+        <line x1="306" y1="110" x2="404" y2="60" stroke="#e8893a" stroke-width="16"/>
+        <g stroke="#1f6fb2" stroke-width="4"><path d="M340 70 l30 30 M370 70 l-30 30 M342 85 h26"/></g>
+        <text x="355" y="166" font-size="18" text-anchor="middle" fill="#1f6fb2" font-weight="700">X各3圈</text>
+        <text x="355" y="190" font-size="18" text-anchor="middle" fill="#1f6fb2" font-weight="700">中間橫2圈</text>
+        <text x="24" y="50" font-size="18" fill="#b3261e" font-weight="700">留尾巴</text><line x1="80" y1="44" x2="130" y2="44" stroke="#b3261e" stroke-width="2"/>
+      </svg></template>
+<template id="g-3"><svg viewBox="0 0 420 222">
+        <rect x="70" y="20" width="56" height="190" fill="#e8893a" stroke="#9a4f12" stroke-width="3"/>
+        <rect x="70" y="20" width="16" height="190" fill="#f3a967"/>
+        <g stroke="#1f6fb2" stroke-width="4"><line x1="64" y1="40" x2="132" y2="40"/><line x1="64" y1="110" x2="132" y2="110"/><line x1="64" y1="184" x2="132" y2="184"/></g>
+        <text x="98" y="12" font-size="17" text-anchor="middle" fill="#b3261e" font-weight="700">站著的要粗</text>
+        <path d="M150 115 h40" stroke="#1d2733" stroke-width="4"/>
+        <path d="M190 105 l16 10 l-16 10 z" fill="#1d2733"/>
+        <rect x="280" y="10" width="56" height="96" fill="#e8893a" stroke="#9a4f12" stroke-width="3"/>
+        <rect x="280" y="106" width="56" height="106" fill="#e8893a" stroke="#9a4f12" stroke-width="3"/>
+        <rect x="272" y="80" width="72" height="54" fill="#f3c08f" stroke="#9a4f12" stroke-width="3"/>
+        <g stroke="#1f6fb2" stroke-width="4"><line x1="266" y1="88" x2="350" y2="88"/><line x1="266" y1="126" x2="350" y2="126"/></g>
+        
+      </svg></template>
+<template id="g-4"><svg viewBox="0 0 420 222">
+        <g stroke-linecap="round">
+          <line x1="50" y1="196" x2="370" y2="196" stroke="#e8893a" stroke-width="14"/>
+          <line x1="70" y1="208" x2="210" y2="110" stroke="#e8893a" stroke-width="12"/>
+          <line x1="210" y1="110" x2="350" y2="208" stroke="#e8893a" stroke-width="12"/>
+        </g>
+        <rect x="184" y="10" width="52" height="180" fill="#e8893a" stroke="#9a4f12" stroke-width="3"/>
+        <rect x="184" y="10" width="15" height="180" fill="#f3a967"/>
+        <g stroke="#1f6fb2" stroke-width="4" fill="none">
+          <line x1="180" y1="176" x2="236" y2="176"/>
+          <path d="M186 178 L120 196"/><path d="M234 178 L300 196"/><path d="M210 178 L210 196"/>
+        </g>
+        <text x="310" y="150" font-size="19" font-weight="700" fill="#1f6fb2">筒底的線</text>
+        <text x="310" y="174" font-size="19" font-weight="700" fill="#1f6fb2">綁到框上</text>
+      </svg></template>
+<template id="g-5"><svg viewBox="0 0 420 222">
+        <line x1="40" y1="204" x2="380" y2="204" stroke="#e8893a" stroke-width="12" stroke-linecap="round"/>
+        <rect x="184" y="14" width="52" height="186" fill="#e8893a" stroke="#9a4f12" stroke-width="3"/>
+        <rect x="184" y="14" width="15" height="186" fill="#f3a967"/>
+        <g stroke="#1f6fb2" stroke-width="4"><line x1="180" y1="58" x2="240" y2="58"/></g>
+        <g stroke="#1f6fb2" stroke-width="3"><line x1="184" y1="60" x2="50" y2="200"/><line x1="236" y1="60" x2="370" y2="200"/></g>
+        <text x="40" y="70" font-size="19" font-weight="700" fill="#b3261e">拉直</text>
+        <text x="290" y="70" font-size="19" font-weight="700" fill="#1f6fb2">約3/4高</text>
+        <line x1="286" y1="64" x2="244" y2="58" stroke="#4a5563" stroke-width="2"/>
+      </svg></template>
+<template id="g-6"><svg viewBox="0 0 420 222">
+        <rect x="270" y="56" width="40" height="150" fill="#e8893a" stroke="#9a4f12" stroke-width="3"/>
+        <path d="M274 60 Q272 46 284 42 Q290 40 296 42 Q308 46 306 60 Z" fill="#fbe3c8" stroke="#9a4f12" stroke-width="3"/>
+        <circle cx="290" cy="22" r="20" fill="#fff" stroke="#1d2733" stroke-width="3"/>
+        <g stroke="#1f6fb2" stroke-width="2.5"><line x1="270" y1="96" x2="216" y2="206"/><line x1="310" y1="96" x2="370" y2="206"/></g>
+        <g stroke="#4a5563" stroke-width="4">
+          <line x1="60" y1="80" x2="170" y2="80"/><line x1="60" y1="120" x2="170" y2="120"/><line x1="60" y1="160" x2="170" y2="160"/>
+        </g>
+        <path d="M170 72 l14 8 l-14 8 z M170 112 l14 8 l-14 8 z M170 152 l14 8 l-14 8 z" fill="#4a5563"/>
+        <text x="40" y="126" font-size="22" text-anchor="middle" font-weight="700" fill="#1d2733">風</text>
+      </svg></template>
+
+<script>
+/* 版次資料：新增一版＝在 VERSIONS 最後加一筆。有 steps 的版次用一步一頁講解；沒有的顯示整張圖＋要點。 */
+const PARTS=["紙管","底座","加重","形狀","頭部","拉線","放球"];
+const VERSIONS=[
+ {id:1,label:"第1版",date:"11/19",name:"四柱斜撐",
+  intro:"這是第一次的設計，只留著對照。試做後發現有些步驟做不出來，原因請看「版次對照」。",
+  img:"v1/tower.jpg",pics:[["v1/tower.jpg","第1版：四柱斜撐塔"]],
+  mats:[],
+  points:["紙管：從紙角斜著捲，尖角塞進管口。","四根柱子，中間加斜撐，交叉處綁×字。","柱子底部剪4刀往外摺成腳掌，腳底用棉線圍一圈。","3～4張紙疊成底座板，剪切口讓柱子插進去；剩下的紙揉緊塞進底座。","塔頂做紙圈小窩，剪箭頭小腳插進管口。","塔頂斜拉棉線到底座四個角。"],
+  faq:[["柱子彎了、軟軟的","把紙捲成管子，越緊越硬。"],["塔被推歪、變形","柱子之間加斜撐，排成三角形。"],["塔腳往外滑開","腳底剪腳掌往外摺，再用棉線圍一圈。"],["整座塔翻倒","重的放下面：紙團塞進底座。"],["乒乓球被吹掉","塔頂做紙圈小窩。"],["風大時塔會晃","塔頂斜拉棉線到底座四個角。"]],
+  parts:{
+   紙管:["從紙角斜著捲，尖角塞進管口。","斜捲的兩端只剩薄薄幾層，<b>幾乎撐不住</b>。",true],
+   底座:["3～4張紙疊成底座板，剪切口讓柱子插進去。","柱子一調整，<b>洞越弄越大</b>；70磅紙容易破，也不夠硬。",true],
+   加重:["剩下的紙揉緊，塞進底座。","底座撐不住，紙團就沒地方放。",false],
+   形狀:["四根柱子，中間加斜撐，交叉處綁×字。","零件多、綁的地方多，15分鐘內很難做完。",false],
+   頭部:["四根柱子頂端靠紙圈小窩連在一起（見「放球」）。","",false],
+   拉線:["塔頂斜拉棉線到底座四個角。","沒有底座，就沒有地方綁。",false],
+   放球:["紙圈小窩，剪箭頭小腳插進管口。","要剪又要插，紙容易破。",false]},
+  log:["照科學道理設計：紙管、三角形斜撐、底座加重、帳篷拉線。"]},
+ {id:2,label:"第2版",date:"11/24",name:"三腳帳篷",
+  intro:"跟著下面的步驟一步一步做。每一步「做到了」，再按下一步。",
+  img:"v2/card.png",pics:[["v2/card.png","第2版：三腳帳篷塔"]],
+  mats:["紙 <b>9張</b>","短棉線 <b>9條</b>（1個A4長邊長）","長棉線 <b>2條</b>（3個A4長邊長）","目標 <b>10分鐘</b>做好"],
+  steps:[
+   {fig:"f-hero",title:"先看成品長什麼樣子",team:["隊長分配：捲紙手3人、綁線手2人、隊長1人（扶頭、看時間、檢查）。每次練習輪換。","隊長：「我們先做腳。」大家：「好！」"],pts:["三隻腳的帳篷形，每隻腳由兩根紙管綁成。","腳底包紙團，腳上方綁一圈腳鍊。","頭部綁緊，三個塔尖往外彎，托住乒乓球。","綁線的地方約30公分高，跟直立的A4紙差不多。"],note:"",done:"大家都看懂成品，再開始分工。"},
+   {fig:"f-1",title:"一張紙捲一根，共6根",team:["捲紙手3人，每人捲2根；綁線手先剪好短線9條、長線2條；隊長數紙、報時間。","捲好的人喊「好一根！」，交給綁線手。"],pts:["A4橫放，從長邊往上捲。","越緊越好，捲到底用手壓住，不要放。","一人捲一根，共6根。"],note:"<b>不要斜捲，也不要兩張一起捲。</b>這樣兩端會太薄，撐不住（實測）。",done:"6根紙管，每根用手壓一下都不會扁。"},
+   {fig:"f-2",title:"兩根併成一隻腳",team:["一人把兩根壓好對齊，綁線手繞線；另一組同時做下一隻腳。","壓的人說「對齊了」，綁的人才開始繞。"],pts:["兩根紙管並排，錯開兩指寬。","兩端各用短線繞3圈，打結。","共做3隻腳，每隻約34公分。"],note:"<b>線勒到紙皺就是太緊</b>，紙會破。",done:"3隻腳，拿起來兩根不會分開。"},
+   {fig:"f-3",title:"腳包紙團，加重",team:["捲紙手包紙團，綁線手綁線；3隻腳同時做。","包的人說「包好了」，綁的人說「我綁」。"],pts:["一張紙包住腳的底端，捏成拳頭。","紙團上緣用短線繞3圈，綁緊。","3隻腳都要包。"],note:"<b>紙團不要包太大</b>，腳和腳會碰在一起。",done:"拿起腳甩一下，紙團不會掉。"},
+   {fig:"f-4",title:"撐開三腳，綁腳鍊",team:["隊長扶住頭；兩人量腳距；綁線手綁腳鍊。","隊長：「我扶住了。」量的人：「15公分好了。」綁的人才開始綁。"],pts:["一人扶住三隻腳的頭。","腳和腳距離15公分（A4長邊對摺就是15公分）。","腳上方兩指的地方，長線每隻腳繞一圈，圍成三角形打結。"],note:"",done:"放開手，三隻腳站得住，不會往外滑。"},
+   {fig:"f-5",title:"頭部綁緊，放上球",team:["隊長扶頭不放手，綁線手繞線，另一人遞線、剪線。","綁的人說「我要拉緊了」，隊長說「穩住」。"],pts:["長線在頭部繞3圈。","再從腳和腳之間的縫繞過去，把3圈勒緊。","拉緊打結。","三個塔尖往外彎成花瓣，把球放在中間。"],note:"<b>不要先綁再撐開</b>，那樣頭部綁不緊（實測）。",done:"推一下頭部，不會鬆；球放得穩。"},
+   {fig:"f-6",title:"比高度，擺好位置",team:["測試員比高度、擺方向；其他人退後一步，手離開塔。","隊長問「可以測了嗎？」大家答「可以」才測。做完每人說一句：剛才誰在等？哪裡卡住？下次怎麼分？"],pts:["拿一張A4直立放在塔旁邊，綁線處要和A4一樣高。","太矮就把腳往內收一點。","擺放時，兩隻腳朝吹風機。"],note:"",done:"吹風機吹，塔不倒、球不掉。完成！到「計時」做一次看看。"}],
+  faq:[["紙管軟軟的、會鬆開","捲緊一點，捲到最後用手壓住再綁線。一張紙沿長邊捲，不要斜捲。"],["腳在中間彎掉","在彎的地方再加綁一圈短線，讓兩根紙管貼緊。"],["頭部鬆掉、三隻腳散開","先撐開再綁：繞3圈後從縫中繞緊，再拉緊打結。"],["腳往外滑開","腳鍊要綁緊，腳和腳距離15公分。"],["整座塔翻倒","確認三隻腳都包了紙團；擺放時兩隻腳朝吹風機。"],["乒乓球被吹掉","三個塔尖再往外彎一點，把球托在中間。"],["高度不到30公分","腳往內收一點；還不夠，兩根紙管錯開多一點，讓腳變長。"]],
+  parts:{
+   紙管:["一張紙沿長邊捲；兩根並排、錯開兩指寬，兩端綁3圈，成一隻腳。","",false],
+   底座:["不做底座、不挖洞，只用線綁。","",false],
+   加重:["每隻腳底端包一個紙團，和腳綁成一體。","",false],
+   形狀:["三隻腳的帳篷形，三隻腳一定同時著地。","三隻腳要同時撐開又要綁頭，人手不夠，<b>學生連塔都蓋不起來</b>。",true],
+   頭部:["先撐開腳，長線繞3圈，再從縫中繞緊打結。","圓紙管又滑，線一鬆三隻腳就散掉。",false],
+   拉線:["腳鍊：長線圍住三隻腳，腳就不會滑開。","",false],
+   放球:["三個塔尖往外彎成花瓣，把球托在中間。","",false]},
+  log:["第一稿：兩張紙錯開合捲；三根先鬆鬆綁頭再撐開，想靠線自己變緊。→ <b>實測</b>：錯開的兩端太薄撐不住；頭部綁不緊。",
+       "第二稿：腳加紙團。→ 起因是第1版底座的洞越調越大（<b>實測</b>），改成紙團直接綁在腳上。",
+       "第三稿（現在這版）：一張紙沿長邊捲，兩根並排綁成一隻腳；先撐開再從縫中繞緊打結。",
+       "11/24 闖關站改成講述式：直接一步一步教，不用提示券；每一步寫明誰做、要說的話，練分工與默契。"]},
+ {id:3,label:"第3版",date:"11/24",name:"拉線紙筒",
+  intro:"跟著下面的步驟一步一步做。每一步「做到了」，再按下一步。",
+  img:"v3/card.png",pics:[["v3/card.png","第3版：拉線紙筒塔"]],
+  mats:["紙 <b>7張</b>","短棉線 <b>約15條</b>（1個A4長邊長）","長棉線 <b>3條</b>（2個半A4長邊長）"],
+  steps:[
+   {fig:"g-hero",title:"先看成品長什麼樣子",team:["隊長分配：捲紙手3人、綁線手2人、隊長1人（扶筒、看時間、檢查）。每次練習輪換。","隊長：「我們先做底座。」大家：「好！」"],pts:["中間一根粗紙筒，由兩段接高。","底下是三根紙棒綁成的大三角形。","三個角各拉一條線到筒的上段，把筒拉正。","筒口塞小紙團，乒乓球放在上面。"],note:"口訣：<b>站著的要粗，躺著的要緊。</b>",done:"大家都看懂成品，再開始分工。"},
+   {fig:"g-1",title:"捲3根底座棒",team:["捲紙手3人，每人捲1根底座棒；綁線手先剪短線、長線；隊長數紙、報時間。","捲好的人喊「好一根！」，交給綁線手綁兩端。"],pts:["A4橫放，沿長邊捲。","要捲緊：放手不會自己彈開。","捲好壓扁，兩端各綁一道短線。"],note:"底座棒是<b>躺著</b>用的，要<b>緊</b>；捲鬆了，壓扁後中間空空的，一拉就折。",done:"3根壓扁的紙棒，拿起來不會鬆開。"},
+   {fig:"g-2",title:"綁成三角形底座",team:["三個人各綁一個角，同時綁；隊長幫忙壓住紙棒。","壓的人說「壓好了」，綁的人才開始繞。"],pts:["三根紙棒在桌上排成三角形，角上交叉。","每根都伸出約3公分尾巴，線才不會滑掉。","用長線在角上斜著繞X：一個方向3圈，另一個方向3圈。","再從兩根中間橫繞2圈勒緊，打結。"],note:"<b>長線綁完不要剪</b>，剩下的線等一下要拉到筒上。",done:"拿起三角形，三個角都不會轉動。"},
+   {fig:"g-3",title:"捲2段筒，接高",team:["捲紙手2人各捲一段筒，綁線手綁；第3人準備接口用的紙。","捲的人說「握住了」，綁的人才開始綁。"],pts:["A4直放，從長邊捲成粗筒，至少繞2圈。","不用捲很緊，粗一點比較好。","每段上、中、下各綁一道短線。","兩段頭對頭接好，用一張紙包住接口，上下各綁一道。"],note:"筒是<b>站著</b>的，要<b>粗</b>；細細的紙管風一吹就彎。",done:"拿著筒的一端，筒不會從接口折下來。"},
+   {fig:"g-4",title:"筒立中間，綁住筒底",team:["隊長扶住筒；綁線手綁筒底；其他人壓住三角框。","隊長：「我扶好了。」綁的人：「我開始綁。」"],pts:["筒立在三角形正中間。","筒底先繞一圈短線。","再從筒底拉線到三角框的邊上綁緊。"],note:"",done:"推一下筒底，筒底不會滑走。"},
+   {fig:"g-5",title:"拉線，把筒拉正",team:["隊長扶住筒、看正不正；三個人各拉一個角的長線。","隊長喊「拉」，三個人一起拉；隊長說「正了」才打結。"],pts:["把三個角留下的長線往上拉。","綁在筒上段的綁線處，大約3/4高。","三條線一樣緊，拉直，但不要拉到紙皺。"],note:"<b>有一條比較鬆</b>，風一吹，筒就往那邊歪。",done:"放開手，筒自己站正。"},
+   {fig:"g-6",title:"放球，吹風測試",team:["測試員放球、吹風；其他人退後一步，手離開塔。","隊長問「可以測了嗎？」大家答「可以」才測。做完每人說一句：剛才誰在等？哪裡卡住？下次怎麼分？"],pts:["半張紙揉小紙團，塞進筒口，一半露在外面。","球放在小紙團上。","用吹風機或電風扇吹。"],note:"<b>歪了不倒，就是站住了。</b>太歪就把那一邊的線拉緊。",done:"吹風時塔不倒、球不掉。完成！到「計時」做一次看看。"}],
+  faq:[["底座棒一拉就折","捲緊一點，壓扁後再綁兩端。"],["三角形的角會轉動","角上要交叉、留尾巴；斜繞X之後，一定要在中間橫繞2圈勒緊。"],["筒從接口折下來","接口包的紙要綁緊，上下各一道。"],["筒底滑走","筒底的線再綁緊一點，拉到三角框的邊上。"],["風一吹就歪很多","看哪一條線比較鬆，把它拉緊；拉線綁高一點，綁在上段。"],["乒乓球被吹掉","筒口的小紙團塞深一點，讓球卡在上面。"]],
+  parts:{
+   紙管:["站著的要粗：筒身捲粗、繞2圈以上。躺著的要緊：底座棒捲緊再壓扁。","",false],
+   底座:["三根紙棒綁成大三角形，角上交叉留尾巴，不挖洞、不插接。","",false],
+   加重:["不另外加重，靠三角底座撐開、拉線拉住。","",false],
+   形狀:["一根粗筒站中間，三條線拉到三角形的三個角。","",false],
+   頭部:["沒有要綁在一起的頭，筒本身就是塔頂。","",false],
+   拉線:["三個角的長線拉到筒上段，三條一樣緊。","",false],
+   放球:["筒口塞小紙團，球放在上面。","",false]},
+  log:["保底稿：一張紙捲粗筒，底部剪4刀摺成腳。→ <b>實測</b>：筒身可以，剪出來的腳太軟會折。",
+       "米字底座：3根捲緊壓扁的紙棒交叉成米字，筒綁在中心。→ <b>實測</b>：會歪；加3條拉線後「歪了不會倒」。",
+       "現在這版：底座改大三角形，三個角各拉一條線到筒上段。→ <b>實測</b>：站得最好（老師試做，電風扇測試）。",
+       "查規則：大會沒有規定高度，「30公分」是之前自己訂的目標，已拿掉。"]}
+];
+const LATEST=VERSIONS[VERSIONS.length-1];
+const $=id=>document.getElementById(id);
+let V=LATEST,step=0;
+const full=v=>`${v.label}（${v.date}）${v.name}`;
+
+// 分頁
+function show(v){document.querySelectorAll(".view").forEach(s=>s.hidden=(s.id!=="v-"+v));
+  document.querySelectorAll("#nav [data-v]").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v));
+  $("vbar").hidden=(v==="compare");window.scrollTo(0,0)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-v],[data-go]");if(b)show(b.dataset.v||b.dataset.go)});
+
+// 版次
+function buildTabs(){$("verTabs").innerHTML=VERSIONS.map(v=>`<button type="button" data-ver="${v.id}" aria-pressed="${v===V}">${v.label}<small>${v.date} ${v.name}</small></button>`).join("")}
+function setVer(id){V=VERSIONS.find(v=>v.id==id)||LATEST;step=0;
+  document.querySelectorAll("[data-ver]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ver==V.id));
+  const bar=$("vbar"),isNew=(V===LATEST);bar.className="vbar "+(isNew?"new":"old");
+  bar.innerHTML=isNew?`<span>現在是最新版：${full(V)}。練習照這一版做。</span>`
+    :`<span>${full(V)}：留存對照，練習請用最新版（${LATEST.label}）。</span><button type="button" data-ver-go="${LATEST.id}">回到${LATEST.label}</button>`;
+  $("makeTitle").textContent=`九降風之塔：${V.name}塔`;
+  $("mats").innerHTML=V.mats.map(m=>`<span>${m}</span>`).join("");
+  $("faqList").innerHTML=V.faq.map(([q,a])=>`<div class="box"><h3>${q}</h3><p style="margin:0">${a}</p></div>`).join("");
+  renderMake()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ver],[data-ver-go]");if(b)setVer(b.dataset.ver||b.dataset.verGo)});
+
+// 做法：一步一頁
+function renderMake(){const m=$("makeBody");
+  if(!V.steps){m.innerHTML=`<p class="lead" style="margin-top:14px">${V.intro}</p><div class="stepcard"><div class="fig"><img src="${V.img}" alt="${full(V)}結構圖" style="border:0"></div><div><h2>做法要點</h2><ul class="points">${V.points.map(p=>`<li>${p}</li>`).join("")}</ul></div></div>`;return}
+  const n=V.steps.length-1,s=V.steps[step];
+  const fig=document.getElementById(s.fig).innerHTML;
+  m.innerHTML=`<div class="dots" role="group" aria-label="跳到第幾步">${V.steps.map((x,i)=>`<button type="button" data-step="${i}" aria-current="${i===step}" aria-label="${i?`第${i}步`:"成品"}">${i?i:"看"}</button>`).join("")}</div>
+   <div class="stepcard anim"><div class="fig">${fig}</div>
+   <div><div class="stepno">${step?`第${step}步／共${n}步`:"開始之前"}</div><h2>${s.title}</h2>
+   <ul class="points">${s.pts.map(p=>`<li>${p}</li>`).join("")}</ul>
+   ${s.note?`<div class="note">${s.note}</div>`:""}
+   ${s.team?`<div class="teambox"><div><b>誰做：</b>${s.team[0]}</div><div><b>要說的話：</b>${s.team[1]}</div></div>`:""}
+   <div class="done"><b>做到了才往下：</b>${s.done}</div></div></div>
+   <div class="pager"><button class="btn ghost" type="button" data-step="${step-1}" ${step===0?"disabled":""}>上一步</button>
+   ${step<n?`<button class="btn" type="button" data-step="${step+1}">下一步</button>`:`<button class="btn" type="button" data-go="timer">到計時，做一次看看</button>`}</div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-step]");if(!b||b.disabled)return;step=Math.max(0,Math.min(V.steps.length-1,+b.dataset.step));renderMake();$("v-make").scrollIntoView({block:"start"})});
+
+// 版次對照：3版以內全部並排；超過3版改成兩個下拉選單
+function buildCompare(){let cols=VERSIONS;const pick=$("cmpPick");
+  if(VERSIONS.length>3){pick.hidden=false;
+    if(!pick.dataset.ready){const opt=VERSIONS.map(v=>`<option value="${v.id}">${full(v)}</option>`).join("");
+      pick.innerHTML=`<label for="pickA">比較</label><select id="pickA">${opt}</select><label for="pickB">和</label><select id="pickB">${opt}</select>`;
+      $("pickA").value=VERSIONS[VERSIONS.length-2].id;$("pickB").value=LATEST.id;$("pickA").onchange=$("pickB").onchange=buildCompare;pick.dataset.ready="1"}
+    const a=VERSIONS.find(v=>v.id==$("pickA").value),b=VERSIONS.find(v=>v.id==$("pickB").value);
+    cols=[a,b].sort((x,y)=>x.id-y.id).filter((v,i,arr)=>arr.indexOf(v)===i)}
+  else pick.hidden=true;
+  let h=`<thead><tr><th>部位</th>${cols.map(v=>`<th>${full(v)}</th>`).join("")}</tr></thead><tbody>`;
+  PARTS.forEach(p=>{h+=`<tr><td>${p}</td>`+cols.map(v=>{const c=v.parts[p]||["—","",false];
+    const found=c[1]?`<span class="found">${c[2]?'<span class="tag">實測</span> ':''}試做後：${c[1]}</span>`:(v===LATEST?`<span class="found">試做後：待學生試做</span>`:"");
+    return `<td class="${v===LATEST?"latest":"old"}">${c[0]}${found}</td>`}).join("")+`</tr>`});
+  $("cmpTable").innerHTML=h+"</tbody>";
+  $("logs").innerHTML=[...VERSIONS].reverse().map(v=>`<div class="box"><h3>${full(v)}</h3><ul>${v.log.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+  $("cmpPics").innerHTML=cols.map(v=>v.pics.map(([src,cap])=>`<figure><figcaption>${cap}</figcaption><img src="${src}" alt="${cap}"></figure>`).join("")).join("")}
+
+// 計時
+var left=900,tid=null;
+function draw(){const m=Math.floor(left/60),s=left%60;$("clock").textContent=`${m}:${String(s).padStart(2,"0")}`;
+  const used=900-left;let ph="按「開始」";
+  if(tid||left<900){ph=used<60?"看材料、分工（1分鐘）":used<600?"照步驟做":used<780?"自己先測：量高度、放球、輕吹":"停手準備交卷！"}
+  if(left===0)ph="時間到，大家放手！";
+  $("phase").textContent=ph;$("clock").classList.toggle("late",left<=120)}
+$("tStart").onclick=function(){if(tid){clearInterval(tid);tid=null;this.textContent="繼續";return}
+  if(left===0)return;this.textContent="暫停";tid=setInterval(()=>{left--;draw();if(left<=0){clearInterval(tid);tid=null;$("tStart").textContent="開始"}},1000)};
+$("tReset").onclick=()=>{clearInterval(tid);tid=null;left=900;$("tStart").textContent="開始";draw()};
+buildTabs();setVer(LATEST.id);buildCompare();draw();
+</script>
+
+</body></html>
