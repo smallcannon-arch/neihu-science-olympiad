@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>齊心協力塔闖關站</title>
+<style>
+/* 第二關：講述式。版型沿用第四關闖關站 */
+:root{
+  --bg:#f7f4ef; --card:#ffffff; --fg:#2a2420; --muted:#6d625a; --line:#e4dbd1;
+  --paper:#a04000; --paper-soft:#fbe8d8; --thread:#1f6fb2; --thread-soft:#e3eef8;
+  --ok:#2e7d4f; --ok-soft:#e3f2e8; --warn:#b45309; --warn-soft:#fdf0e1; --bad:#b3261e; --bad-soft:#fdecea;
+  --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1b1714; --card:#26201c; --fg:#f2ebe4; --muted:#bcaea2; --line:#3d342d;
+  --paper:#f0a46a; --paper-soft:#3a2a1f; --thread:#7db7ea; --thread-soft:#1f2c38; --ok:#6fcf97; --ok-soft:#1d3226; --warn:#f6ad55; --warn-soft:#3a2c1a; --bad:#f28b82; --bad-soft:#3a1f1d; color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{background:var(--bg);margin:0}
+[hidden]{display:none!important}
+body{color:var(--fg);font-family:var(--font);font-size:21px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:40px}
+.wrap{max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
+nav button,.lvl a{font:inherit;font-size:19px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);min-height:52px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+nav button[aria-current="true"]{background:var(--paper);border-color:var(--paper);color:var(--card)}
+.lvl{display:flex;border:2px solid var(--fg);border-radius:12px;overflow:hidden;margin-right:6px}
+.lvl a{border:0;border-radius:0;font-weight:700;min-height:48px}
+.lvl a[aria-current="page"]{background:var(--fg);color:var(--bg)}
+h1{font-size:34px;margin:22px 0 6px;text-wrap:balance}
+h2{font-size:30px;margin:4px 0 10px;text-wrap:balance}
+p{margin:0 0 10px;max-width:60ch}
+.lead{color:var(--muted)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.paper{background:var(--paper-soft);border-color:transparent}
+img,.fig{max-width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);background:#fff}
+.fig svg{display:block;width:100%;height:auto}
+.dots{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.dots button{font:inherit;font-size:18px;font-weight:700;min-width:52px;min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;padding:0 12px}
+.dots button[aria-current="true"]{border-color:var(--paper);background:var(--paper);color:var(--card)}
+.stepcard{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:860px){.stepcard{grid-template-columns:1fr}}
+.stepno{font-size:18px;font-weight:700;color:var(--muted)}
+.points{margin:0;padding-left:1.2em}.points li{font-size:23px;margin:6px 0}
+.who{display:inline-block;background:var(--thread-soft);color:var(--thread);font-weight:700;border-radius:8px;padding:2px 10px;margin-bottom:8px}
+.note{background:var(--warn-soft);border-radius:12px;padding:12px 16px;margin-top:14px}
+.note b{color:var(--warn)}
+.bad{background:var(--bad-soft);border-radius:12px;padding:12px 16px;margin-top:14px}
+.bad b{color:var(--bad)}
+.calls{background:var(--ok-soft);border-radius:12px;padding:12px 16px;margin-top:12px}
+.calls b{color:var(--ok)}
+.calls span{display:inline-block;font-size:24px;font-weight:800;color:var(--ok);margin:4px 14px 4px 0}
+.done{background:var(--thread-soft);border-radius:12px;padding:12px 16px;margin-top:12px}
+.done b{color:var(--thread)}
+.btn{font:inherit;font-weight:700;font-size:22px;padding:14px 26px;border-radius:12px;border:2px solid var(--paper);background:var(--paper);color:var(--card);min-height:60px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--paper)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.list{display:grid;gap:12px;margin-top:12px}
+.list li{font-size:23px;margin:8px 0}
+table.plan{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+table.plan th,table.plan td{border-bottom:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
+table.plan th{background:var(--paper-soft);font-size:19px}
+table.plan td:first-child{white-space:nowrap;font-weight:700;color:var(--paper)}
+.mat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:10px}
+.mat div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.mat b{display:block;font-size:22px}
+:focus-visible{outline:3px solid var(--thread);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav id="nav" aria-label="闖關站">
+  <div class="lvl" role="group" aria-label="關卡"><a href="../">第一關</a><a href="./" aria-current="page">第二關</a><a href="../level4/">第四關</a></div>
+  <button data-v="make" aria-current="true">做法</button>
+  <button data-v="today">今天練習</button>
+  <button data-v="teacher">老師看</button>
+</nav>
+
+<section class="view" id="v-make">
+  <h1>第二關：齊心協力塔</h1>
+  <div class="box paper" style="margin-top:10px">
+    <p style="margin:0"><b>任務：</b>每人拉一條繩子，讓塔上的三個杯子一個一個降下來，最後全部套進底部杯（大會關卡解說第5頁）。開始後不能碰杯子和紙板。一頁一個重點，照著做。</p>
+  </div>
+  <div id="makeBody"></div>
+</section>
+
+<section class="view" id="v-today" hidden>
+  <h1>今天怎麼練（晨光約40分鐘）</h1>
+  <p class="lead">3人一組。先練「抽」，再練「拉住」，最後計時。每段結束都換人當指揮。</p>
+  <h2 style="margin-top:14px">每組材料</h2>
+  <div class="mat">
+    <div><b>塑膠杯 4個</b>同款、能一個套一個（多備2～3個）</div>
+    <div><b>紙板 3片</b>10×10公分，硬的（紙箱瓦楞紙），一角打洞</div>
+    <div><b>粗棉繩 3條</b>每條約1.5公尺，綁在紙板洞上</div>
+    <div><b>手機 1支</b>錄慢動作，看杯子怎麼掉</div>
+  </div>
+  <h2 style="margin-top:22px">時間表</h2>
+  <table class="plan">
+    <thead><tr><th>時間</th><th>做什麼</th><th>做到了才往下</th></tr></thead>
+    <tbody id="planBody"></tbody>
+  </table>
+  <div class="note"><b>收尾：</b>每人說一句「今天哪裡卡住、下次怎麼改」，記在 08 團隊練習紀錄單。</div>
+</section>
+
+<section class="view" id="v-teacher" hidden>
+  <h1>給老師：12/9 領隊研習要問清楚</h1>
+  <div class="box">
+    <ol class="list" id="qList"></ol>
+    <p class="lead" style="margin-top:12px">官方依據：大會關卡解說第2頁（材料由大會統一提供，規格以當日裁判說明為準）、第5頁（第二關規則與示意圖）。</p>
+  </div>
+  <div class="note"><b>注意：</b>大會只給一張圖。網站的「抽紙板」做法是依規則推測；但大會圖上三個杯子像是被三條繩子拉住、懸在底部杯上方，也可能是「三人一起放鬆繩子，讓杯子慢慢降下去」。所以今天兩種都練：會抽，也會一起拉住、一起放。12/9 確認後再改這一頁。</div>
+</section>
+</div>
+
+<script>
+/* ---------- 圖：簡單側視圖（SVG） ---------- */
+const C={cup:"#cfe3f5",cupL:"#4a7fb0",card:"#c8955c",cardL:"#7a4f22",rope:"#d33",txt:"#2a2420",ok:"#2e7d4f",bad:"#b3261e"};
+function cup(cx,by,h=56,tw=52,bw=36){const t=by-h;return `<path d="M${cx-tw/2},${t} L${cx+tw/2},${t} L${cx+bw/2},${by} L${cx-bw/2},${by} Z" fill="${C.cup}" stroke="${C.cupL}" stroke-width="2.5"/>`}
+function card(cx,y,w=84,lab=""){return `<rect x="${cx-w/2}" y="${y-6}" width="${w}" height="6" rx="1.5" fill="${C.card}" stroke="${C.cardL}" stroke-width="1.5"/>`+(lab?`<text x="${cx+w/2+6}" y="${y}" font-size="18" font-weight="700" fill="${C.cardL}">${lab}</text>`:"")}
+function txt(x,y,s,c=C.txt,sz=20,anchor="middle"){return `<text x="${x}" y="${y}" font-size="${sz}" font-weight="700" fill="${c}" text-anchor="${anchor}">${s}</text>`}
+function arrow(x1,y1,x2,y2,c=C.rope,w=3){const a=Math.atan2(y2-y1,x2-x1),L=12;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"/><path d="M${x2},${y2} L${x2-L*Math.cos(a-0.45)},${y2-L*Math.sin(a-0.45)} L${x2-L*Math.cos(a+0.45)},${y2-L*Math.sin(a+0.45)} Z" fill="${c}"/>`}
+const table=(y=330)=>`<line x1="10" y1="${y}" x2="410" y2="${y}" stroke="#8a7c70" stroke-width="3"/>`;
+const svg=(inner,h=350)=>`<div class="fig"><svg viewBox="0 0 420 ${h}" role="img">${inner}</svg></div>`;
+/* 塔：底杯→紙板C→杯→紙板B→杯→紙板A→杯 */
+function tower(opt={}){let s=table();const cx=180;
+  s+=cup(cx,330);s+=card(cx,274,84,"C");s+=cup(cx,268);s+=card(cx,212,84,"B");s+=cup(cx,206);s+=card(cx,150,84,"A");s+=cup(cx,144);
+  if(opt.ropes){s+=`<line x1="${cx-42}" y1="147" x2="20" y2="147" stroke="${C.rope}" stroke-width="3"/>`+txt(30,138,"小A","#d33",18,"start");
+    s+=`<line x1="${cx+42}" y1="209" x2="400" y2="209" stroke="${C.rope}" stroke-width="3"/>`+txt(398,200,"小B","#d33",18,"end");
+    s+=`<line x1="${cx-42}" y1="271" x2="20" y2="271" stroke="${C.rope}" stroke-width="3"/>`+txt(30,262,"小C","#d33",18,"start");}
+  return s}
+const FIG={
+ mat:()=>svg(`${cup(60,150)}${cup(120,150)}${cup(180,150)}${cup(240,150)}${txt(150,185,"同款杯子 4個")}
+   ${card(320,80,70)}${card(320,110,70)}${card(320,140,70)}<circle cx="292" cy="77" r="2.5" fill="#fff"/><circle cx="292" cy="107" r="2.5" fill="#fff"/><circle cx="292" cy="137" r="2.5" fill="#fff"/>${txt(320,185,"紙板 3片（打洞）")}
+   <path d="M40,250 C120,220 200,280 380,240" stroke="${C.rope}" stroke-width="3" fill="none"/><path d="M40,275 C120,245 200,305 380,265" stroke="${C.rope}" stroke-width="3" fill="none"/><path d="M40,300 C120,270 200,330 380,290" stroke="${C.rope}" stroke-width="3" fill="none"/>${txt(210,340,"粗棉繩 3條（各約1.5公尺）")}`),
+ single:()=>svg(`${table()}${cup(110,330)}${card(110,274)}${cup(110,268)}${arrow(152,271,240,271)}${txt(110,60,"快抽",C.ok,26)}${txt(110,90,"杯子直直掉進去",C.ok,18)}
+   <line x1="210" y1="40" x2="210" y2="330" stroke="#ddd" stroke-dasharray="6 6"/>
+   ${cup(320,330)}${card(340,274)}<g transform="rotate(-14 320 240)">${cup(320,268)}</g>${arrow(382,271,410,271)}${txt(320,60,"慢拖",C.bad,26)}${txt(320,90,"杯子被拖歪、倒",C.bad,18)}`),
+ tower:()=>svg(tower({ropes:true})),
+ level:()=>svg(`${table()}${cup(110,330)}${card(110,274)}${cup(110,268)}<line x1="68" y1="271" x2="10" y2="271" stroke="${C.rope}" stroke-width="3"/>${txt(110,60,"平平地抽",C.ok,24)}${txt(110,90,"繩子跟紙板一樣高",C.ok,18)}
+   <line x1="210" y1="40" x2="210" y2="330" stroke="#ddd" stroke-dasharray="6 6"/>
+   ${cup(320,330)}${card(320,274)}${cup(320,268)}<line x1="278" y1="271" x2="230" y2="320" stroke="${C.rope}" stroke-width="3"/>${txt(320,60,"往下斜",C.bad,24)}${txt(320,90,"塔被拉倒",C.bad,18)}`),
+ pull:()=>svg(`${table()}${cup(180,330)}${card(180,274,84,"C")}${cup(180,268)}${card(180,212,84,"B")}${cup(180,206)}
+   <g opacity=".35">${card(110,150,84,"")}</g>${arrow(70,147,20,147)}${txt(28,135,"小A 抽！","#d33",18,"start")}
+   <g opacity=".45">${cup(180,144)}</g>${cup(180,190)}${arrow(250,120,250,180,C.ok,3)}${txt(258,110,"掉進下面的杯子",C.ok,18,"start")}
+   <line x1="222" y1="209" x2="400" y2="209" stroke="${C.rope}" stroke-width="3"/>${txt(398,200,"小B 定住","#d33",18,"end")}
+   <line x1="138" y1="271" x2="20" y2="271" stroke="${C.rope}" stroke-width="3"/>${txt(30,262,"小C 定住","#d33",18,"start")}`),
+ donefig:()=>svg(`${table()}${cup(210,330,56)}${cup(210,318,56)}${cup(210,306,56)}${cup(210,294,56)}${txt(210,200,"四個杯子套在一起",C.ok,26)}${txt(210,232,"＝ 過關",C.ok,22)}`),
+ hold:()=>`<img src="s00.png" alt="大會示意圖：三人拉繩">`
+};
+
+/* ---------- 做法（一步一頁） ---------- */
+const STEPS=[
+ {fig:"hold",title:"先看任務長什麼樣子",pts:["塔上三個杯子，最下面一個底部杯","每個人只能拉自己那一條繩子","開始後不能碰杯子和紙板","塔倒了，時間內可以重來"],note:"<b>圖片來源：</b>大會關卡解說第5頁示意圖。",done:"大家都說得出規則。"},
+ {fig:"mat",who:"三人分工",title:"準備材料",pts:["小A：紙板裁成10×10公分，3片","小B：每片紙板一角打一個洞","小C：每片紙板綁一條繩子，打死結"],note:"<b>紙板要硬：</b>用紙箱瓦楞紙。軟紙一壓就彎，抽的時候會帶著杯子翻。",calls:["我裁好了！","我打好了！","我綁好了！"],done:"三片紙板都綁好繩子，結不會鬆。"},
+ {fig:"single",who:"每個人都試",title:"先練一層：快抽和慢拖",pts:["底杯上放一片紙板，紙板上放一個杯子","快抽：杯子直直掉進底杯","慢拖：杯子被拖歪、倒掉","快抽、慢拖各試5次，手機錄慢動作"],note:"<b>科學小祕密──慣性：</b>東西都想保持原來的樣子。紙板抽得夠快，杯子來不及跟著走，就直直掉下去。",done:"每個人快抽都能讓杯子直直掉進去。"},
+ {fig:"tower",who:"小A小B小C一起",title:"疊成三層的塔",pts:["底杯→紙板C→杯子→紙板B→杯子→紙板A→杯子","紙板放在杯口正中間，杯子也放正","三條繩子往三個不同方向拉出去","小A拿最上面的A，小B拿B，小C拿C"],bad:"<b>疊好以後就不能再碰杯子和紙板。</b>要調整就整座拆掉重疊。",calls:["疊好了！","各就各位！"],done:"塔疊好站穩，三人都拿到自己的繩子。"},
+ {fig:"level",who:"三個人",title:"繩子拉直，跟紙板一樣高",pts:["先把繩子拉到剛好繃直，不要拉動紙板","手的高度跟紙板一樣高，平平地抽","往上斜、往下斜，塔都會被拉倒"],calls:["拉直！","手放低！"],done:"三條繩子都繃直，塔沒有動。"},
+ {fig:"pull",who:"一人抽，兩人定",title:"從最上面開始，一次抽一層",pts:["先抽A：最上面的杯子掉進下面的杯子","再抽B：兩個杯子一起掉下去","最後抽C：全部套進底杯","沒輪到的人：繩子拉直、手不要動"],calls:["A準備——B、C定住——好——抽！"],note:"<b>指揮：</b>選一個人喊口令，喊完才能抽。每練完一次就換人當指揮。",done:"照口令抽完三層，塔沒有倒。"},
+ {fig:"donefig",title:"檢查：四個杯子套在一起",pts:["四個杯子全部套進底杯才算過關","沒套進去或塔倒了：時間內可以重來","每次失敗，先說是哪一步出問題再重來"],calls:["過關！","哪裡卡住？"],done:"連續成功3次，再開始計時。"}
+];
+const PLAN=[
+ ["0–3分","看大會圖、講規則（做法第0步）","每人說得出一條規則"],
+ ["3–8分","準備材料：裁紙板、打洞、綁繩（第1步）","3片紙板都綁好繩子"],
+ ["8–16分","單層：快抽、慢拖各5次，手機慢動作看（第2步）","每人快抽都成功"],
+ ["16–28分","疊三層、拉直、照口令一層一層抽（第3～6步）","照口令抽完，塔沒倒"],
+ ["28–35分","加練：三個人把繩子拉緊、再一起慢慢放鬆，塔不能歪（大會圖可能是這種玩法）","三人同步，塔不倒"],
+ ["35–40分","計時挑戰，換人當指揮；收尾每人說一句","記下最快幾秒"]
+];
+const QS=["塔怎麼搭？杯子之間有沒有紙板？繩子綁在紙板還是杯子上？","規則寫的「支架」是什麼？大會搭好，還是學生自己搭？","杯子是放在紙板上，還是被繩子拉住懸空？要「抽」紙板，還是「一起放鬆」繩子？","紙板、繩子、杯子的材質、大小、數量？繩子多長？","每隊幾個人拉繩？繩子數量等於人數嗎？","限時多久？塔倒了重來有沒有次數限制？開始前可以先試拉嗎？"];
+
+const $=id=>document.getElementById(id);
+let step=0;
+function show(v){document.querySelectorAll(".view").forEach(s=>s.hidden=(s.id!=="v-"+v));
+  document.querySelectorAll("#nav [data-v]").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v));window.scrollTo(0,0)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-v],[data-go]");if(b)show(b.dataset.v||b.dataset.go)});
+const callBox=c=>c&&c.length?`<div class="calls"><b>口令：</b><br>${c.map(x=>`<span>「${x}」</span>`).join("")}</div>`:"";
+function renderMake(){const n=STEPS.length-1,s=STEPS[step];
+  $("makeBody").innerHTML=`<div class="dots" role="group" aria-label="跳到第幾步">${STEPS.map((x,i)=>`<button type="button" data-step="${i}" aria-current="${i===step}" aria-label="${i?`第${i}步`:"任務"}">${i?i:"看"}</button>`).join("")}</div>
+  <div class="stepcard">${FIG[s.fig]()}
+  <div><div class="stepno">${step?`第${step}步／共${n}步`:"開始之前"}</div><h2>${s.title}</h2>${s.who?`<div class="who">誰做：${s.who}</div>`:""}
+  <ul class="points">${s.pts.map(p=>`<li>${p}</li>`).join("")}</ul>
+  ${s.note?`<div class="note">${s.note}</div>`:""}${s.bad?`<div class="bad">${s.bad}</div>`:""}
+  ${callBox(s.calls)}<div class="done"><b>做到了才往下：</b>${s.done}</div></div></div>
+  <div class="pager"><button class="btn ghost" type="button" data-step="${step-1}" ${step===0?"disabled":""}>上一步</button>
+  ${step<n?`<button class="btn" type="button" data-step="${step+1}">下一步</button>`:`<button class="btn" type="button" data-go="today">看今天怎麼練</button>`}</div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-step]");if(!b||b.disabled)return;step=Math.max(0,Math.min(STEPS.length-1,+b.dataset.step));renderMake();window.scrollTo(0,0)});
+$("planBody").innerHTML=PLAN.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+$("qList").innerHTML=QS.map(q=>`<li>${q}</li>`).join("");
+renderMake();
+</script>
+</body>
+</html>
