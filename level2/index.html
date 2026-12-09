@@ -66,12 +66,20 @@ table.plan td:first-child{white-space:nowrap;font-weight:700;color:var(--paper)}
 .mat div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 .mat b{display:block;font-size:22px}
 :focus-visible{outline:3px solid var(--thread);outline-offset:2px}
+.upd{background:var(--ok-soft);border:2px solid var(--ok);border-radius:14px;padding:12px 18px;margin-top:12px}
+.upd h3{margin:0 0 6px;font-size:22px;color:var(--ok)}
+.upd ul{margin:0;padding-left:0;list-style:none}.upd li{padding:4px 0;font-size:20px}
+.upd a{color:var(--ok);font-weight:700}
+.tag{display:inline-block;font-size:15px;font-weight:700;border-radius:8px;padding:0 8px;margin-right:8px;vertical-align:2px;white-space:nowrap}
+.t-new{background:var(--card);color:var(--ok);border:1px solid var(--ok)}
+.t-fix{background:var(--card);color:var(--warn);border:1px solid var(--warn)}
+.t-day{background:var(--card);color:var(--thread);border:1px solid var(--thread)}
 </style>
 </head>
 <body>
 <div class="wrap">
 <nav id="nav" aria-label="闖關站">
-  <div class="lvl" role="group" aria-label="關卡"><a href="../">第一關</a><a href="./" aria-current="page">第二關</a><a href="../level4/">第四關</a></div>
+  <div class="lvl" role="group" aria-label="關卡"><a href="../">第一關</a><a href="./" aria-current="page">第二關</a><a href="../level4/">第四關</a><a href="../meeting/">12/9更新</a></div>
   <button data-v="make" aria-current="true">做法</button>
   <button data-v="today">今天練習</button>
   <button data-v="teacher">老師看</button>
@@ -82,6 +90,7 @@ table.plan td:first-child{white-space:nowrap;font-weight:700;color:var(--paper)}
   <div class="box paper" style="margin-top:10px">
     <p style="margin:0"><b>任務：</b>每人拉一條繩子，讓塔上的三個杯子一個一個降下來，最後全部套進底部杯（大會關卡解說第5頁）。開始後不能碰杯子和紙板。一頁一個重點，照著做。</p>
   </div>
+  <div class="upd"><h3>12/9 領隊會議新增</h3><ul><li><span class="tag t-fix">更正</span>每個杯子之間放裁好的紙（不是厚紙板），紙材可以選</li><li><span class="tag t-new">新增</span>線只能綁在紙上；線碰到杯子沒有禁止</li><li><span class="tag t-new">新增</span>杯子材質不一定，不能弄破</li><li><span class="tag t-new">新增</span>有簡易版和困難版</li><li><span class="tag t-day">當天公告</span>幾個人、幾條線、能不能重來、要不要同時拉</li></ul><p style="margin:6px 0 0;font-size:18px">全部更新、比賽當天流程、練習課表、驚喜關預習：<a href="../meeting/">12/9更新頁</a></p></div>
   <div id="makeBody"></div>
 </section>
 
@@ -104,12 +113,12 @@ table.plan td:first-child{white-space:nowrap;font-weight:700;color:var(--paper)}
 </section>
 
 <section class="view" id="v-teacher" hidden>
-  <h1>給老師：12/9 領隊研習要問清楚</h1>
+  <h1>給老師：12/9 前列的問題（答案見「12/9更新」頁）</h1>
   <div class="box">
     <ol class="list" id="qList"></ol>
     <p class="lead" style="margin-top:12px">官方依據：大會關卡解說第2頁（材料由大會統一提供，規格以當日裁判說明為準）、第5頁（第二關規則與示意圖）。</p>
   </div>
-  <div class="note"><b>注意：</b>大會只給一張圖。網站的「抽紙板」做法是依規則推測；但大會圖上三個杯子像是被三條繩子拉住、懸在底部杯上方，也可能是「三人一起放鬆繩子，讓杯子慢慢降下去」。所以今天兩種都練：會抽，也會一起拉住、一起放。12/9 確認後再改這一頁。</div>
+  <div class="note"><b>注意：</b>大會只給一張圖。網站的「抽紙板」做法是依規則推測；但大會圖上三個杯子像是被三條繩子拉住、懸在底部杯上方，也可能是「三人一起放鬆繩子，讓杯子慢慢降下去」。所以兩種都練：會抽，也會一起拉住、一起放。12/9 會議確認：杯子之間放裁好的紙，線只能綁在紙上，有簡易版和困難版；其餘當天公告。</div>
 </section>
 </div>
 

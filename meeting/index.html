@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>12/9 領隊會議更新</title>
+<style>
+/* 12/9 領隊會議更新頁。版型沿用各關闖關站 */
+:root{
+  --bg:#f7f4ef; --card:#ffffff; --fg:#2a2420; --muted:#6d625a; --line:#e4dbd1;
+  --paper:#a04000; --paper-soft:#fbe8d8; --thread:#1f6fb2; --thread-soft:#e3eef8;
+  --ok:#2e7d4f; --ok-soft:#e3f2e8; --warn:#b45309; --warn-soft:#fdf0e1; --bad:#b3261e; --bad-soft:#fdecea;
+  --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1b1714; --card:#26201c; --fg:#f2ebe4; --muted:#bcaea2; --line:#3d342d;
+  --paper:#f0a46a; --paper-soft:#3a2a1f; --thread:#7db7ea; --thread-soft:#1f2c38; --ok:#6fcf97; --ok-soft:#1d3226; --warn:#f6ad55; --warn-soft:#3a2c1a; --bad:#f28b82; --bad-soft:#3a1f1d; color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{background:var(--bg);margin:0}
+[hidden]{display:none!important}
+body{color:var(--fg);font-family:var(--font);font-size:21px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:40px}
+.wrap{max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
+nav button,.lvl a{font:inherit;font-size:19px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);min-height:52px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+nav button[aria-current="true"]{background:var(--paper);border-color:var(--paper);color:var(--card)}
+.lvl{display:flex;border:2px solid var(--fg);border-radius:12px;overflow:hidden;margin-right:6px}
+.lvl a{border:0;border-radius:0;font-weight:700;min-height:48px}
+.lvl a[aria-current="page"]{background:var(--fg);color:var(--bg)}
+h1{font-size:34px;margin:22px 0 6px;text-wrap:balance}
+h2{font-size:28px;margin:22px 0 8px;text-wrap:balance}
+p{margin:0 0 10px;max-width:62ch}
+.lead{color:var(--muted)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:10px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.tag{display:inline-block;font-size:16px;font-weight:700;border-radius:8px;padding:1px 9px;margin-right:8px;vertical-align:2px;white-space:nowrap}
+.t-new{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.t-fix{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn)}
+.t-day{background:var(--thread-soft);color:var(--thread);border:1px solid var(--thread)}
+ul.items{margin:0;padding-left:0;list-style:none}
+ul.items li{padding:8px 0;border-bottom:1px dashed var(--line)}
+ul.items li:last-child{border-bottom:0}
+table.plan{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;margin-top:10px}
+table.plan th,table.plan td{border-bottom:1px solid var(--line);padding:10px 14px;text-align:left;vertical-align:top}
+table.plan th{background:var(--paper-soft);font-size:19px}
+table.plan td:first-child{white-space:nowrap;font-weight:700;color:var(--paper)}
+table.plan tr.off td{color:var(--muted);text-decoration:line-through}
+table.plan tr.today td{background:var(--ok-soft)}
+.note{background:var(--warn-soft);border-radius:12px;padding:12px 16px;margin-top:14px}
+.note b{color:var(--warn)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:24px}
+.card .why{color:var(--muted);font-size:18px;margin-bottom:8px}
+.card ol{margin:0;padding-left:1.3em}
+.card li{margin:4px 0}
+.card .mat{font-size:18px;margin-top:8px}
+.rank{display:inline-block;min-width:34px;text-align:center;font-weight:800;color:var(--card);background:var(--paper);border-radius:8px;margin-right:8px}
+:focus-visible{outline:3px solid var(--thread);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav id="nav" aria-label="12/9 會議更新">
+  <div class="lvl" role="group" aria-label="關卡"><a href="../">第一關</a><a href="../level2/">第二關</a><a href="../level4/">第四關</a><a href="./" aria-current="page">12/9更新</a></div>
+  <button data-v="rules" aria-current="true">規則更新</button>
+  <button data-v="day">比賽當天</button>
+  <button data-v="plan">練習課表</button>
+  <button data-v="surprise">驚喜關預習</button>
+</nav>
+
+<section class="view" id="v-rules">
+  <h1>12/9 領隊會議：哪些是新的</h1>
+  <p class="lead">依 12/9 領隊研習會議投影片與現場說明整理。每一條都標明是新增、更正，還是當天才公告。</p>
+  <div class="legend">
+    <span><span class="tag t-new">新增</span>會議才說的新規則</span>
+    <span><span class="tag t-fix">更正</span>跟我們原本想的不一樣</span>
+    <span><span class="tag t-day">當天公告</span>要到比賽當天聽裁判說</span>
+  </div>
+  <div id="rulesBody"></div>
+</section>
+
+<section class="view" id="v-day" hidden>
+  <h1>比賽當天怎麼走</h1>
+  <p class="lead">116 年 1 月 16 日（星期六），大庄國小。</p>
+  <table class="plan">
+    <thead><tr><th>時間</th><th>做什麼</th></tr></thead>
+    <tbody>
+      <tr><td>08:10</td><td><span class="tag t-new">新增</span>學校 08:10 才開門。老師在校門口集合大家</td></tr>
+      <tr><td>08:10～08:40</td><td>老師帶到關卡教室檢錄。隊伍編號和報到教室 1/11 公布在大會網站</td></tr>
+      <tr><td>08:50 前</td><td><span class="tag t-new">新增</span>老師不能進關卡教室，08:50 前要離開學校。之後全靠自己</td></tr>
+      <tr><td>09:00～12:00</td><td>上午比賽</td></tr>
+      <tr><td>13:00～15:00</td><td>下午比賽</td></tr>
+      <tr><td>15:10～15:20</td><td>在校門口交給帶隊老師，解散</td></tr>
+      <tr><td>當天 18:00</td><td>成績公布在大會網站</td></tr>
+    </tbody>
+  </table>
+  <h2>每一關的節奏（約 30 分鐘）</h2>
+  <table class="plan">
+    <thead><tr><th>階段</th><th>做什麼</th></tr></thead>
+    <tbody>
+      <tr><td>解說、清點 5 分</td><td>聽規則、數材料。<b>確認後不能再換、不能再要</b>。隊長有問題就在這時候問</td></tr>
+      <tr><td>練習 20 分</td><td>做、試、改</td></tr>
+      <tr><td>比賽 5 分</td><td><span class="tag t-new">新增</span>只能拿<b>一件</b>作品比。時間內沒成功，這關就沒有成績</td></tr>
+      <tr><td>整理 5 分</td><td><span class="tag t-new">新增</span>沒清乾淨扣 5 分；違規扣 10 分</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>隊長要記得：</b>比賽當天可能有臨時加的規則（Surprise Rule）。成績要隊長簽名確認，簽了就不能申訴，看清楚再簽。</div>
+  <h2>要帶什麼</h2>
+  <div class="box">
+    <ul class="items">
+      <li><span class="tag t-new">新增</span>穿運動服或全隊同顏色衣服</li>
+      <li>口罩、常用藥、健保卡、水壺</li>
+      <li><span class="tag t-new">新增</span>證件不一定要帶，能認出是本人就好（可以帶有照片的證件）</li>
+      <li>手機比賽中要關機</li>
+      <li><span class="tag t-new">新增</span>材料全部由大會統一發，沒說可以用的東西都不能用</li>
+    </ul>
+  </div>
+</section>
+
+<section class="view" id="v-plan" hidden>
+  <h1>練習課表（週一、二、四早自習）</h1>
+  <p class="lead">07:50～08:30，一次只模擬一關。照比賽節奏：開場 2 分鐘隊長讀規則、定方案 → 練 20 分 → 比 5 分 → 收拾 5 分。時間不夠就先做前面的。</p>
+  <table class="plan">
+    <thead><tr><th>日期</th><th>練什麼</th></tr></thead>
+    <tbody id="planBody"></tbody>
+  </table>
+  <div class="note"><b>當天變化卡：</b>練習中途老師抽一張變化卡（例如「改用另一種紙」「少一個人」「線變短」），練習當天規則改了也不慌。</div>
+</section>
+
+<section class="view" id="v-surprise" hidden>
+  <h1>驚喜關（第 5～8 關）預習</h1>
+  <p class="lead">大會只公布方向：能源、光的折射、水現象、水溶液的性質、機械構造、平衡、支點、力。下面是我們依歷屆題目猜的，<b>不是大會公布的題目</b>。每個做一次小實驗，比賽時看到才知道原理。</p>
+  <div class="cards" id="spBody"></div>
+  <div class="note"><b>為什麼這樣猜：</b>大會的關卡常會重複出現。今年第一關像 111 年的「101 高塔」，第二關像 109 年的「同心協力」，第三關像 106 年的「電動刷刷車」。會議示範的錫箔船是 109 年用過的題目，已經公開示範，比較不會再出。</div>
+</section>
+</div>
+
+<script>
+const N=`<span class="tag t-new">新增</span>`,F=`<span class="tag t-fix">更正</span>`,D=`<span class="tag t-day">當天公告</span>`;
+const RULES=[
+ {t:"所有關卡",items:[
+  F+"每關約 30 分鐘（解說清點、練習、比賽、整理）。大會關卡解說原本寫第一關 15 分鐘，以當天裁判說明為準",
+  N+"比賽只能交一件作品；時間內沒成功，這關沒有成績",
+  N+"材料各隊一樣，開賽前清點，確認後不能換、不能補",
+  N+"違規扣 10 分，場地沒清乾淨扣 5 分",
+  N+"隊長簽名確認成績，簽了不能申訴",
+  D+"每關幾個人上場、比賽當天的臨時規則（Surprise Rule）"]},
+ {t:"第一關　九降風之塔",items:[
+  N+"吹風可能是吹風機，也可能是電扇；風向、風量固定，裁判怎麼吹會先讓我們看",
+  N+"塔被吹動、塔倒掉，計分不一樣；塔沒倒但球掉了，另外有分數",
+  N+"塔越高，分數可能越高；紙用得越少，可能加分",
+  N+"乒乓球上不能綁棉線",
+  D+"底座能不能綁線"]},
+ {t:"第二關　齊心協力塔",items:[
+  F+"每個杯子之間放<b>裁好的紙</b>（不是厚紙板），紙材可以選",
+  N+"線只能綁在紙上；線碰到杯子沒有禁止",
+  N+"杯子材質不一定，不能弄破",
+  N+"有簡易版和困難版",
+  D+"幾個人、幾條線、能不能重來、要不要同時拉"]},
+ {t:"第三關　震動衝鋒車",items:[
+  N+"跑道兩邊有圍牆，路線不一定是直的，可能有彎道",
+  N+"牙刷可以剪、可以加配重、可以自己配線，現場有剪刀",
+  F+"馬達不一定是震動馬達，可能是一般小馬達（要自己做偏心）"]},
+ {t:"第四關　靜電帶鋁罐",items:[
+  N+"限時內把罐子帶到終點",
+  D+"可能限制人數或次數",
+  F+"當天如果說不能磨衣服，就不能用衣服擦；身上穿的衣服可能不開放"]},
+ {t:"第五～八關　驚喜關卡",items:[
+  N+"方向：能源、光的折射、水現象、水溶液的性質、機械構造、平衡、支點、力",
+  D+"實際題目當天裁判說明"]}
+];
+const PLAN=[
+ ["12/10（四）","第二關簡易版（紙隔杯）"],
+ ["12/14（一）","第三關：震動馬達＋圍牆跑道"],
+ ["12/15（二）","第三關：一般馬達自己做偏心＋彎道"],
+ ["12/17（四）","第二關困難版＋抽變化卡"],
+ ["12/21（一）","驚喜關：螞蟻吊大象、平衡"],
+ ["12/22（二）","第一關：照新計分模擬（高度、用紙量、吹風）"],
+ ["12/24（四）","驚喜關：酸鹼變色、維他命C"],
+ ["12/28（一）","第四關：不磨衣服版"],
+ ["12/29（二）","驚喜關：橡皮筋動力車或吸管火箭"],
+ ["12/31（四）","驚喜關：浮沉子、表面張力"],
+ ["1/4（一）","第一關完整模擬"],
+ ["1/5（二）","第二關完整模擬"],
+ ["1/7（四）","第三關完整模擬"],
+ ["1/11（一）","驚喜關：光的折射＋一題沒練過的陌生題"],
+ ["1/12（二）","期末考，停練","off"],
+ ["1/14（四）","行前演練：集合、檢錄、隊長流程"]
+];
+const SP=[
+ {t:"平衡、支點、力",why:"106 年「螞蟻吊大象」、111 年「不倒翁」；方向一次列了三個詞",do:["三根火柴（或竹筷）互相卡住，吊起一瓶水","用筷子和黏土做平衡鳥，只用一個點撐住","找出尺的重心：兩根手指從兩端往中間靠"],mat:"火柴或竹筷、棉線、寶特瓶、黏土、尺"},
+ {t:"水溶液的性質",why:"105、106、111 年都出過酸鹼或維他命C",do:["紫高麗菜汁滴進醋、小蘇打水、清水，看顏色","把幾杯溶液依酸到鹼排順序","優碘＋澱粉變藍，滴果汁看哪杯先褪色（維他命C多）"],mat:"紫高麗菜、醋、小蘇打、滴管、透明杯、優碘、太白粉、維他命C錠"},
+ {t:"機械構造、能源",why:"105、108、109、112 年都有火箭、動力車",do:["橡皮筋捲在筷子輪軸上，做會自己跑的車","吸管套吸管，吹出去比遠","比一比：橡皮筋捲幾圈車跑最遠"],mat:"筷子、瓶蓋、橡皮筋、吸管、紙杯"},
+ {t:"水現象",why:"106 年浮沉子、表面張力",do:["滴管加迴紋針做浮沉子，捏瓶子讓它沉下去","滿杯的水投硬幣，比誰投得多不溢出","迴紋針輕放在水面上浮起來"],mat:"寶特瓶、塑膠滴管、迴紋針、一元硬幣、紙杯"},
+ {t:"光的折射",why:"方向有列，歷屆沒出過",do:["碗底放硬幣，退到看不見，倒水後又出現","水杯後放一張箭頭卡，看箭頭左右顛倒","筷子插進水杯，從側面看像折斷"],mat:"透明杯、碗、硬幣、筷子、紙卡"},
+ {t:"錫箔船（可能性低）",why:"109 年考過，12/9 已公開示範，比較不會再出",do:["用一張錫箔紙折船，比誰載的彈珠多","想一想：船底寬一點還是高一點載得多"],mat:"錫箔紙、彈珠或硬幣、水盆"}
+];
+const $=id=>document.getElementById(id);
+$("rulesBody").innerHTML=RULES.map(r=>`<h2>${r.t}</h2><div class="box"><ul class="items">${r.items.map(i=>`<li>${i}</li>`).join("")}</ul></div>`).join("");
+const today=new Date(),md=`${today.getMonth()+1}/${today.getDate()}`;
+$("planBody").innerHTML=PLAN.map(p=>`<tr class="${p[2]||""}${p[0].startsWith(md+"（")?" today":""}"><td>${p[0]}</td><td>${p[1]}</td></tr>`).join("");
+$("spBody").innerHTML=SP.map((s,i)=>`<div class="card"><h3><span class="rank">${i+1}</span>${s.t}</h3><div class="why">${s.why}</div><ol>${s.do.map(d=>`<li>${d}</li>`).join("")}</ol><div class="mat"><b>材料：</b>${s.mat}</div></div>`).join("");
+function show(v){document.querySelectorAll(".view").forEach(s=>s.hidden=(s.id!=="v-"+v));
+  document.querySelectorAll("#nav [data-v]").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v));window.scrollTo(0,0)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b)show(b.dataset.v)});
+const h=location.hash.slice(1);if(["rules","day","plan","surprise"].includes(h))show(h);
+</script>
+</body>
+</html>

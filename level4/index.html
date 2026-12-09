@@ -60,12 +60,20 @@ img{max-width:100%;height:auto;display:block;border-radius:10px;border:1px solid
 .list{display:grid;gap:12px;margin-top:12px}
 .list li{font-size:23px;margin:8px 0}
 :focus-visible{outline:3px solid var(--thread);outline-offset:2px}
+.upd{background:var(--ok-soft);border:2px solid var(--ok);border-radius:14px;padding:12px 18px;margin-top:12px}
+.upd h3{margin:0 0 6px;font-size:22px;color:var(--ok)}
+.upd ul{margin:0;padding-left:0;list-style:none}.upd li{padding:4px 0;font-size:20px}
+.upd a{color:var(--ok);font-weight:700}
+.tag{display:inline-block;font-size:15px;font-weight:700;border-radius:8px;padding:0 8px;margin-right:8px;vertical-align:2px;white-space:nowrap}
+.t-new{background:var(--card);color:var(--ok);border:1px solid var(--ok)}
+.t-fix{background:var(--card);color:var(--warn);border:1px solid var(--warn)}
+.t-day{background:var(--card);color:var(--thread);border:1px solid var(--thread)}
 </style>
 </head>
 <body>
 <div class="wrap">
 <nav id="nav" aria-label="闖關站">
-  <div class="lvl" role="group" aria-label="關卡"><a href="../">第一關</a><a href="../level2/">第二關</a><a href="./" aria-current="page">第四關</a></div>
+  <div class="lvl" role="group" aria-label="關卡"><a href="../">第一關</a><a href="../level2/">第二關</a><a href="./" aria-current="page">第四關</a><a href="../meeting/">12/9更新</a></div>
   <button data-v="make" aria-current="true">做法</button>
   <button data-v="week">這週練習</button>
   <button data-v="teacher">老師看</button>
@@ -76,6 +84,7 @@ img{max-width:100%;height:auto;display:block;border-radius:10px;border:1px solid
   <div class="box paper" style="margin-top:10px">
     <p style="margin:0"><b>任務：</b>用氣球摩擦產生靜電，不碰到鋁罐，隔空把鋁罐帶到終點（大會關卡解說第7頁）。一頁一個重點，照著做。</p>
   </div>
+  <div class="upd"><h3>12/9 領隊會議新增</h3><ul><li><span class="tag t-new">新增</span>限時內把罐子帶到終點</li><li><span class="tag t-day">當天公告</span>可能限制人數或次數</li><li><span class="tag t-fix">更正</span>當天說不能磨衣服就不能用衣服擦，身上的衣服可能不開放：頭髮、大會給的材料都要會用</li></ul><p style="margin:6px 0 0;font-size:18px">全部更新、比賽當天流程、練習課表、驚喜關預習：<a href="../meeting/">12/9更新頁</a></p></div>
   <div id="makeBody"></div>
 </section>
 
@@ -87,7 +96,7 @@ img{max-width:100%;height:auto;display:block;border-radius:10px;border:1px solid
 </section>
 
 <section class="view" id="v-teacher" hidden>
-  <h1>給老師：12/9 領隊研習要問清楚</h1>
+  <h1>給老師：12/9 前列的問題（答案見「12/9更新」頁）</h1>
   <div class="box">
     <ol class="list" id="qList"></ol>
     <p class="lead" style="margin-top:12px">官方依據：大會關卡解說第2頁（材料由大會統一提供，依當日提供的材料挑戰）、第7頁（第四關規則）。官方沒寫摩擦材料、氣球規格、能不能先充電。</p>
@@ -99,7 +108,7 @@ img{max-width:100%;height:auto;display:block;border-radius:10px;border:1px solid
 <script>
 const STEPS=[
  {img:"s01.png",title:"先看任務長什麼樣子",pts:["氣球擦一擦會帶電","帶電的氣球靠近鋁罐，罐子會滾過來","全程不能碰到罐子"],done:"大家都知道要做什麼。"},
- {img:"s02.png",title:"擦一擦，氣球就會把罐子吸過來",pts:["① 擦：頭髮或大會的材料擦氣球","② 帶電：擦過的那一面帶了靜電","③ 吸：靠近罐子，罐子就滾過來","三個規矩：只拿綁口、擦過的面朝罐子、保持乾燥"],note:"<b>摩擦材料：</b>大會給什麼就先試再擦（12/9 確認後再補）。",calls:["綁口！"],done:"每個人都能讓罐子動起來。"},
+ {img:"s02.png",title:"擦一擦，氣球就會把罐子吸過來",pts:["① 擦：頭髮或大會的材料擦氣球","② 帶電：擦過的那一面帶了靜電","③ 吸：靠近罐子，罐子就滾過來","三個規矩：只拿綁口、擦過的面朝罐子、保持乾燥"],note:"<b>摩擦材料：</b>大會給什麼就先試再擦。12/9 會議：當天說不能磨衣服就不能磨，頭髮和大會材料都要練。",calls:["綁口！"],done:"每個人都能讓罐子動起來。"},
  {img:"s03.png",title:"絕對不能碰到罐子",pts:["碰到＝犯規","碰到以後罐子帶到同樣的電，反而會被推開","寧可慢一點，也不要追上去"],bad:"<b>碰到就重來。</b>",calls:["不能碰！"],done:"連續帶三次都沒碰到。"},
  {img:"s04.png",title:"關鍵1：控制速度，比充電更重要",pts:["罐子會越滾越快","氣球領在前面一小段，約2～5公分","太快：氣球拉遠","還是太快：繞到前面當煞車"],calls:["太快，拉遠！","停！"],done:"讓罐子停在地上畫好的線上。"},
  {img:"s05.png",title:"關鍵2：歪了先轉正，再前進",pts:["罐子只能往滾的方向走","擺歪了：先吸一端，把它轉正","兩頭不一樣粗，會往細的那頭彎","邊走邊修：氣球稍微偏向粗的那一側"],calls:["先轉正！","再前進！"],done:"故意擺斜，也能轉正再帶到終點。"},
