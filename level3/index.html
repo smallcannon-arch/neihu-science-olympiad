@@ -103,6 +103,15 @@ table.plan td:first-child{white-space:nowrap;font-weight:700;color:var(--paper)}
   <p class="lead">一次只改一個地方，改完馬上試。前一項沒過，不要跳到下一項。</p>
   <table class="plan"><thead><tr><th>看到什麼</th><th>先查</th><th>怎麼改</th></tr></thead><tbody id="fixBody"></tbody></table>
   <p class="lead" style="margin-top:12px">第4～7列出自學生闖關祕笈「10分鐘調車順序」；第1～3列是一般馬達要多查的。</p>
+  <h2 style="margin-top:22px">鈕扣電池推不動一般馬達時（待實測）</h2>
+  <div class="box"><p>只能用大會給的材料。下面每一招都還沒實測，練習時一招一招試，記下哪招有用：</p>
+  <ol class="list">
+   <li>換一顆新電池：新電池比較有力（祕笈）</li>
+   <li>電線壓緊：用雙面膠把線緊緊壓在電池上，接觸不好會沒力</li>
+   <li>偏心物做輕一點、小一點：馬達比較容易轉起來</li>
+   <li>牙刷剪短：車子變輕（12/9 會議說牙刷可以剪）</li>
+   <li>大會如果給兩顆以上鈕扣電池：疊在一起（正面接背面）再接馬達，力氣比較大；給幾顆要當天看</li>
+  </ol></div>
 </section>
 
 <section class="view" id="v-teacher" hidden>
@@ -122,7 +131,7 @@ const C={motor:"#b8c4cf",motorL:"#4a5a6a",shaft:"#555",w:"#d33",b:"#2a2420",batt
 const txt=(x,y,s,c=C.txt,sz=18,a="middle")=>`<text x="${x}" y="${y}" font-size="${sz}" font-weight="700" fill="${c}" text-anchor="${a}" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">${s}</text>`;
 const svg=(inner,h=320)=>`<div class="fig"><svg viewBox="0 0 420 ${h}" role="img">${inner}</svg></div>`;
 const motor=(x,y,wt)=>`<rect x="${x}" y="${y}" width="90" height="56" rx="14" fill="${C.motor}" stroke="${C.motorL}" stroke-width="3"/><line x1="${x+90}" y1="${y+28}" x2="${x+130}" y2="${y+28}" stroke="${C.shaft}" stroke-width="5"/>${wt?`<rect x="${x+112}" y="${y+28}" width="18" height="${wt}" rx="4" fill="${C.wt}" stroke="#7a4f22" stroke-width="2"/>`:""}`;
-const battbox=(x,y)=>`<rect x="${x}" y="${y}" width="120" height="60" rx="8" fill="${C.batt}" stroke="${C.battL}" stroke-width="3"/>${txt(x+60,y+37,"電池盒",C.battL,18)}`;
+const battbox=(x,y)=>`<circle cx="${x+60}" cy="${y+30}" r="34" fill="${C.batt}" stroke="${C.battL}" stroke-width="3"/>${txt(x+60,y+37,"鈕扣電池",C.battL,16)}`;
 const brush=(x,y,dir=1)=>{let h=`<rect x="${x}" y="${y}" width="220" height="26" rx="10" fill="${C.brush}" stroke="${C.brushL}" stroke-width="3"/>`;for(let i=0;i<10;i++){const bx=x+14+i*21;h+=`<line x1="${bx}" y1="${y+26}" x2="${bx-16*dir}" y2="${y+62}" stroke="${C.hair}" stroke-width="4"/>`}return h};
 const ground=y=>`<line x1="10" y1="${y}" x2="410" y2="${y}" stroke="#8a7c70" stroke-width="3"/>`;
 const arrow=(x1,y1,x2,y2,c=C.ok)=>{const a=Math.atan2(y2-y1,x2-x1),L=12;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="4"/><path d="M${x2},${y2} L${x2-L*Math.cos(a-0.45)},${y2-L*Math.sin(a-0.45)} L${x2-L*Math.cos(a+0.45)},${y2-L*Math.sin(a+0.45)} Z" fill="${c}"/>`};
@@ -132,20 +141,20 @@ const FIG={
  wire:()=>svg(`${battbox(30,130)}${motor(260,132,0)}<path d="M150,145 C200,120 230,150 262,150" stroke="${C.w}" stroke-width="4" fill="none"/><path d="M150,175 C200,200 230,175 262,172" stroke="${C.b}" stroke-width="4" fill="none"/>${txt(205,110,"紅線",C.w,16)}${txt(205,225,"黑線",C.b,16)}${txt(210,280,"先不黏，接上看軸會不會轉",C.ok,18)}`),
  weight:()=>svg(`${motor(60,110,40)}${txt(225,100,"偏心物：黏在軸上",C.ok,18,"start")}${txt(225,128,"偏一邊、黏牢",C.ok,18,"start")}<line x1="160" y1="70" x2="160" y2="250" stroke="#ccc" stroke-dasharray="5 5"/>${txt(210,290,"不能卡到馬達外殼或桌面",C.bad,18)}`),
  brush:()=>svg(`${ground(250)}${brush(80,150,1)}${txt(190,130,"刷毛往後倒",C.ok,20)}${arrow(330,100,400,100)}${txt(365,85,"車往前",C.ok,18)}${arrow(150,280,70,280,C.bad)}${txt(110,305,"刷毛倒的方向",C.bad,16)}`),
- build:()=>svg(`${ground(270)}${brush(70,180,1)}<rect x="90" y="130" width="70" height="50" rx="12" fill="${C.motor}" stroke="${C.motorL}" stroke-width="3"/><line x1="160" y1="155" x2="190" y2="155" stroke="${C.shaft}" stroke-width="5"/><rect x="178" y="155" width="14" height="22" rx="3" fill="${C.wt}"/><rect x="200" y="140" width="80" height="40" rx="8" fill="${C.batt}" stroke="${C.battL}" stroke-width="3"/>${txt(125,110,"馬達",C.motorL,16)}${txt(240,125,"電池",C.battL,16)}${txt(210,60,"東西貼低、貼在刷背中間",C.ok,20)}${txt(210,90,"偏心物轉的時候不能碰到東西",C.bad,16)}`),
+ build:()=>svg(`${ground(270)}${brush(70,180,1)}<rect x="90" y="130" width="70" height="50" rx="12" fill="${C.motor}" stroke="${C.motorL}" stroke-width="3"/><line x1="160" y1="155" x2="190" y2="155" stroke="${C.shaft}" stroke-width="5"/><rect x="178" y="155" width="14" height="22" rx="3" fill="${C.wt}"/><rect x="200" y="140" width="80" height="40" rx="8" fill="${C.batt}" stroke="${C.battL}" stroke-width="3"/>${txt(125,110,"馬達",C.motorL,16)}${txt(240,125,"鈕扣電池",C.battL,16)}${txt(210,60,"東西貼低、貼在刷背中間",C.ok,20)}${txt(210,90,"偏心物轉的時候不能碰到東西",C.bad,16)}`),
  test:()=>svg(`${ground(250)}${brush(100,160,1)}${arrow(330,130,400,130)}${txt(210,80,"放在桌上試跑",C.ok,22)}${txt(210,300,"會走 → 去「動不起來」頁調方向",C.txt,16)}`)
 };
 const STEPS=[
  {fig:"task",title:"先看任務",pts:["用大會給的材料做一台小車","出發前車子要完全停在起跑線後","裁判說開始才能啟動，最先碰到終點的贏","製作時間10分鐘，不能用其他材料"],note:"<b>12/9 會議：</b>兩邊有圍牆，路可能會彎；馬達可能不是震動馬達。",done:"大家都知道要做什麼。"},
  {fig:"why",title:"一般馬達為什麼不會跑",pts:["震動馬達裡有一塊歪一邊的小鐵片，轉起來車子就一直抖","一般馬達的軸上沒有這塊，只會轉、不會抖","所以要自己在軸上黏一個<b>歪一邊</b>的東西"],calls:["歪一邊才會抖！"],done:"每個人都說得出為什麼要加東西。"},
- {fig:"wire",title:"先接電，看軸會不會轉",who:"一人拿馬達、一人接電池",pts:["馬達有兩條線（或兩個接點）","一條接電池正極，一條接負極","先不要黏，接上去看軸有沒有轉","不轉：檢查線有沒有接好、電池有沒有電"],note:"<b>待實測：</b>鈕扣電池推不推得動這種馬達，還沒試過。練習先用3號電池盒；比賽當天看大會給什麼電池。",calls:["接好了！","有轉！"],done:"軸會轉。"},
+ {fig:"wire",title:"先接電，看軸會不會轉",who:"一人拿馬達、一人壓電線",pts:["馬達有兩條線（或兩個接點）","一條壓在鈕扣電池正面，一條壓在背面","先不要黏，接上去看軸有沒有轉","不轉：檢查線有沒有壓緊、電池有沒有電"],note:"<b>只能用鈕扣電池：</b>大會只給鈕扣電池，沒有電池盒，也不能用額外材料，練習一律用鈕扣電池。<b>待實測：</b>鈕扣電池推不推得動一般馬達還沒試過，推不動看「動不起來」頁最下面。",calls:["接好了！","有轉！"],done:"軸會轉。"},
  {fig:"weight",title:"在軸上黏偏心物",who:"一人黏、一人扶馬達",pts:["把一小塊東西黏在轉軸上，偏向一邊","黏牢：轉起來不會甩掉","偏心物轉的時候，不能碰到馬達外殼或桌面","接電試試：馬達拿在手上應該會抖"],note:"<b>練習用：</b>一小塊黏土或彎過的迴紋針。<b>比賽當天</b>只能用大會給的材料，要從裝飾材料、雙面膠裡找。",calls:["偏一邊！","黏牢！"],done:"拿在手上接電，感覺得到在抖。"},
  {fig:"brush",title:"刷毛往後倒，車子往前走",pts:["刷毛是斜的，車子每抖一下就往前跳一小步","刷毛往後倒，車子就往前走","刷毛是直的：用手指把刷毛往後梳倒"],calls:["刷毛往後！"],done:"說得出車子會往哪邊走。"},
  {fig:"build",title:"把馬達和電池貼到刷子上",who:"一人貼、一人看偏心物有沒有卡到",pts:["用雙面膠把馬達、電池貼在刷背上","東西貼低一點，比較不會翻","偏心物要懸空，轉的時候不能碰到刷子","電線貼牢，不要甩來甩去"],calls:["貼低！","不要卡！"],done:"接上電，車子在桌上會抖。"},
  {fig:"test",title:"放在桌上試跑",pts:["放平、接電，看車子會不會往前走","會走：去「動不起來」頁看怎麼調方向","不會走：照「動不起來」頁從第1列查"],calls:["試跑！"],done:"車子會自己往前走。今天的目標達成。"}
 ];
 const FIX=[
- ["軸不轉","線、電池","重接兩條線；換一顆電池；電池盒的電池方向放對"],
+ ["軸不轉","線、電池","兩條線分別壓緊在電池正面、背面；換一顆新電池"],
  ["軸會轉，車不抖","偏心物","偏心物太小或黏在正中間：改大一點、更偏一邊"],
  ["偏心物甩掉或卡住","黏法、位置","重新黏牢；讓它懸空，轉的時候碰不到東西"],
  ["會抖但原地打轉、亂跳","刷毛、馬達位置","用手指把刷毛往後梳倒，或把馬達移到前面"],
