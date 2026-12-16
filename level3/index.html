@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>震動衝鋒車闖關站</title>
+<style>
+/* 第三關：講述式（一般馬達版）。版型沿用第二關闖關站 */
+:root{
+  --bg:#f7f4ef; --card:#ffffff; --fg:#2a2420; --muted:#6d625a; --line:#e4dbd1;
+  --paper:#a04000; --paper-soft:#fbe8d8; --thread:#1f6fb2; --thread-soft:#e3eef8;
+  --ok:#2e7d4f; --ok-soft:#e3f2e8; --warn:#b45309; --warn-soft:#fdf0e1; --bad:#b3261e; --bad-soft:#fdecea;
+  --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1b1714; --card:#26201c; --fg:#f2ebe4; --muted:#bcaea2; --line:#3d342d;
+  --paper:#f0a46a; --paper-soft:#3a2a1f; --thread:#7db7ea; --thread-soft:#1f2c38; --ok:#6fcf97; --ok-soft:#1d3226; --warn:#f6ad55; --warn-soft:#3a2c1a; --bad:#f28b82; --bad-soft:#3a1f1d; color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{background:var(--bg);margin:0}
+[hidden]{display:none!important}
+body{color:var(--fg);font-family:var(--font);font-size:21px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:40px}
+.wrap{max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
+nav button,.lvl a{font:inherit;font-size:19px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);min-height:52px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+nav button[aria-current="true"]{background:var(--paper);border-color:var(--paper);color:var(--card)}
+.lvl{display:flex;border:2px solid var(--fg);border-radius:12px;overflow:hidden;margin-right:6px}
+.lvl a{border:0;border-radius:0;font-weight:700;min-height:48px}
+.lvl a[aria-current="page"]{background:var(--fg);color:var(--bg)}
+h1{font-size:34px;margin:22px 0 6px;text-wrap:balance}
+h2{font-size:30px;margin:4px 0 10px;text-wrap:balance}
+p{margin:0 0 10px;max-width:60ch}
+.lead{color:var(--muted)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.paper{background:var(--paper-soft);border-color:transparent}
+img,.fig{max-width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);background:#fff}
+.fig svg{display:block;width:100%;height:auto}
+.dots{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.dots button{font:inherit;font-size:18px;font-weight:700;min-width:52px;min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;padding:0 12px}
+.dots button[aria-current="true"]{border-color:var(--paper);background:var(--paper);color:var(--card)}
+.stepcard{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:860px){.stepcard{grid-template-columns:1fr}}
+.stepno{font-size:18px;font-weight:700;color:var(--muted)}
+.points{margin:0;padding-left:1.2em}.points li{font-size:23px;margin:6px 0}
+.who{display:inline-block;background:var(--thread-soft);color:var(--thread);font-weight:700;border-radius:8px;padding:2px 10px;margin-bottom:8px}
+.note{background:var(--warn-soft);border-radius:12px;padding:12px 16px;margin-top:14px}
+.note b{color:var(--warn)}
+.bad{background:var(--bad-soft);border-radius:12px;padding:12px 16px;margin-top:14px}
+.bad b{color:var(--bad)}
+.calls{background:var(--ok-soft);border-radius:12px;padding:12px 16px;margin-top:12px}
+.calls b{color:var(--ok)}
+.calls span{display:inline-block;font-size:24px;font-weight:800;color:var(--ok);margin:4px 14px 4px 0}
+.done{background:var(--thread-soft);border-radius:12px;padding:12px 16px;margin-top:12px}
+.done b{color:var(--thread)}
+.btn{font:inherit;font-weight:700;font-size:22px;padding:14px 26px;border-radius:12px;border:2px solid var(--paper);background:var(--paper);color:var(--card);min-height:60px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--paper)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.list{display:grid;gap:12px;margin-top:12px}
+.list li{font-size:23px;margin:8px 0}
+table.plan{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+table.plan th,table.plan td{border-bottom:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
+table.plan th{background:var(--paper-soft);font-size:19px}
+table.plan td:first-child{white-space:nowrap;font-weight:700;color:var(--paper)}
+.mat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:10px}
+.mat div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.mat b{display:block;font-size:22px}
+:focus-visible{outline:3px solid var(--thread);outline-offset:2px}
+.upd{background:var(--ok-soft);border:2px solid var(--ok);border-radius:14px;padding:12px 18px;margin-top:12px}
+.upd h3{margin:0 0 6px;font-size:22px;color:var(--ok)}
+.upd ul{margin:0;padding-left:0;list-style:none}.upd li{padding:4px 0;font-size:20px}
+.upd a{color:var(--ok);font-weight:700}
+.tag{display:inline-block;font-size:15px;font-weight:700;border-radius:8px;padding:0 8px;margin-right:8px;vertical-align:2px;white-space:nowrap}
+.t-new{background:var(--card);color:var(--ok);border:1px solid var(--ok)}
+.t-fix{background:var(--card);color:var(--warn);border:1px solid var(--warn)}
+.t-day{background:var(--card);color:var(--thread);border:1px solid var(--thread)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav id="nav" aria-label="闖關站">
+  <div class="lvl" role="group" aria-label="關卡"><a href="../">第一關</a><a href="../level2/">第二關</a><a href="./" aria-current="page">第三關</a><a href="../level4/">第四關</a><a href="../meeting/">12/9更新</a></div>
+  <button data-v="make" aria-current="true">做法</button>
+  <button data-v="fix">動不起來</button>
+  <button data-v="teacher">老師看</button>
+</nav>
+
+<section class="view" id="v-make">
+  <h1>第三關：震動衝鋒車（一般馬達版）</h1>
+  <div class="box paper" style="margin-top:10px">
+    <p style="margin:0"><b>任務：</b>用大會的材料做一台會自己跑的小車，最先碰到終點線的就贏（大會關卡解說第6頁）。這一版先練一件事：<b>用一般馬達，讓車子動起來</b>。一頁一個重點，照著做。</p>
+  </div>
+  <div class="upd"><h3>12/9 領隊會議新增</h3><ul>
+    <li><span class="tag t-fix">更正</span>馬達不一定是震動馬達，可能是一般小馬達（要自己讓它抖）</li>
+    <li><span class="tag t-new">新增</span>跑道兩邊有圍牆，路線不一定是直的，可能有彎道</li>
+    <li><span class="tag t-new">新增</span>牙刷可以剪、可以加配重、可以自己配線，現場有剪刀</li>
+  </ul><p style="margin:6px 0 0;font-size:18px">全部更新見 <a href="../meeting/">12/9更新頁</a></p></div>
+  <div id="makeBody"></div>
+</section>
+
+<section class="view" id="v-fix" hidden>
+  <h1>動不起來？照順序查</h1>
+  <p class="lead">一次只改一個地方，改完馬上試。前一項沒過，不要跳到下一項。</p>
+  <table class="plan"><thead><tr><th>看到什麼</th><th>先查</th><th>怎麼改</th></tr></thead><tbody id="fixBody"></tbody></table>
+  <p class="lead" style="margin-top:12px">第4～7列出自學生闖關祕笈「10分鐘調車順序」；第1～3列是一般馬達要多查的。</p>
+</section>
+
+<section class="view" id="v-teacher" hidden>
+  <h1>給老師</h1>
+  <div class="box">
+    <p><b>今天的目標：</b>一般馬達先讓它能動。還沒有學生實作紀錄和照片，這一頁是依大會關卡解說、學生闖關祕笈、12/9 會議資料寫的，練完再依實際情形改。</p>
+    <p style="margin-top:10px"><b>待實測（不要當結論教）：</b></p>
+    <ol class="list" id="tList"></ol>
+    <p class="lead" style="margin-top:12px">官方依據：大會關卡解說第6頁（材料：微型震動馬達1個、鈕扣電池、雙面膠、小刷子或牙刷頭、裝飾材料；製作10分鐘；不得使用額外材料；啟動前完全靜止於起跑線後）。12/9 會議：可能改一般馬達、兩側圍牆、可能彎道、牙刷可剪可配重。</p>
+  </div>
+  <div class="note"><b>注意：</b>比賽當天只能用大會給的材料。練習時拿黏土、迴紋針當偏心物只是為了先讓學生懂「歪一邊才會抖」；當天要從大會給的裝飾材料、雙面膠裡找東西代替。</div>
+</section>
+</div>
+
+<script>
+const C={motor:"#b8c4cf",motorL:"#4a5a6a",shaft:"#555",w:"#d33",b:"#2a2420",batt:"#f2d27a",battL:"#9a7a1a",brush:"#cfe3f5",brushL:"#4a7fb0",hair:"#7a6a5a",ok:"#2e7d4f",bad:"#b3261e",txt:"#2a2420",wt:"#c8955c"};
+const txt=(x,y,s,c=C.txt,sz=18,a="middle")=>`<text x="${x}" y="${y}" font-size="${sz}" font-weight="700" fill="${c}" text-anchor="${a}" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">${s}</text>`;
+const svg=(inner,h=320)=>`<div class="fig"><svg viewBox="0 0 420 ${h}" role="img">${inner}</svg></div>`;
+const motor=(x,y,wt)=>`<rect x="${x}" y="${y}" width="90" height="56" rx="14" fill="${C.motor}" stroke="${C.motorL}" stroke-width="3"/><line x1="${x+90}" y1="${y+28}" x2="${x+130}" y2="${y+28}" stroke="${C.shaft}" stroke-width="5"/>${wt?`<rect x="${x+112}" y="${y+28}" width="18" height="${wt}" rx="4" fill="${C.wt}" stroke="#7a4f22" stroke-width="2"/>`:""}`;
+const battbox=(x,y)=>`<rect x="${x}" y="${y}" width="120" height="60" rx="8" fill="${C.batt}" stroke="${C.battL}" stroke-width="3"/>${txt(x+60,y+37,"電池盒",C.battL,18)}`;
+const brush=(x,y,dir=1)=>{let h=`<rect x="${x}" y="${y}" width="220" height="26" rx="10" fill="${C.brush}" stroke="${C.brushL}" stroke-width="3"/>`;for(let i=0;i<10;i++){const bx=x+14+i*21;h+=`<line x1="${bx}" y1="${y+26}" x2="${bx-16*dir}" y2="${y+62}" stroke="${C.hair}" stroke-width="4"/>`}return h};
+const ground=y=>`<line x1="10" y1="${y}" x2="410" y2="${y}" stroke="#8a7c70" stroke-width="3"/>`;
+const arrow=(x1,y1,x2,y2,c=C.ok)=>{const a=Math.atan2(y2-y1,x2-x1),L=12;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="4"/><path d="M${x2},${y2} L${x2-L*Math.cos(a-0.45)},${y2-L*Math.sin(a-0.45)} L${x2-L*Math.cos(a+0.45)},${y2-L*Math.sin(a+0.45)} Z" fill="${c}"/>`};
+const FIG={
+ task:()=>svg(`<line x1="20" y1="60" x2="400" y2="60" stroke="#8a7c70" stroke-width="6"/><line x1="20" y1="260" x2="400" y2="260" stroke="#8a7c70" stroke-width="6"/>${txt(210,48,"圍牆",C.txt,16)}<line x1="50" y1="60" x2="50" y2="260" stroke="${C.b}" stroke-width="3" stroke-dasharray="8 6"/><line x1="370" y1="60" x2="370" y2="260" stroke="${C.ok}" stroke-width="5"/>${txt(50,290,"起跑線",C.b,16)}${txt(370,290,"終點線",C.ok,16)}<rect x="62" y="140" width="70" height="40" rx="10" fill="${C.brush}" stroke="${C.brushL}" stroke-width="3"/>${arrow(140,160,300,160)}${txt(220,140,"最先碰到終點就贏",C.ok,18)}`),
+ why:()=>svg(`${motor(30,60,0)}${txt(110,40,"一般馬達：轉，但不抖",C.bad,18)}${motor(30,200,34)}${txt(140,180,"軸上黏歪一邊的東西：會抖",C.ok,18)}<path d="M180,240 a26,26 0 1,1 -4,-30" fill="none" stroke="${C.ok}" stroke-width="3"/>`),
+ wire:()=>svg(`${battbox(30,130)}${motor(260,132,0)}<path d="M150,145 C200,120 230,150 262,150" stroke="${C.w}" stroke-width="4" fill="none"/><path d="M150,175 C200,200 230,175 262,172" stroke="${C.b}" stroke-width="4" fill="none"/>${txt(205,110,"紅線",C.w,16)}${txt(205,225,"黑線",C.b,16)}${txt(210,280,"先不黏，接上看軸會不會轉",C.ok,18)}`),
+ weight:()=>svg(`${motor(60,110,40)}${txt(225,100,"偏心物：黏在軸上",C.ok,18,"start")}${txt(225,128,"偏一邊、黏牢",C.ok,18,"start")}<line x1="160" y1="70" x2="160" y2="250" stroke="#ccc" stroke-dasharray="5 5"/>${txt(210,290,"不能卡到馬達外殼或桌面",C.bad,18)}`),
+ brush:()=>svg(`${ground(250)}${brush(80,150,1)}${txt(190,130,"刷毛往後倒",C.ok,20)}${arrow(330,100,400,100)}${txt(365,85,"車往前",C.ok,18)}${arrow(150,280,70,280,C.bad)}${txt(110,305,"刷毛倒的方向",C.bad,16)}`),
+ build:()=>svg(`${ground(270)}${brush(70,180,1)}<rect x="90" y="130" width="70" height="50" rx="12" fill="${C.motor}" stroke="${C.motorL}" stroke-width="3"/><line x1="160" y1="155" x2="190" y2="155" stroke="${C.shaft}" stroke-width="5"/><rect x="178" y="155" width="14" height="22" rx="3" fill="${C.wt}"/><rect x="200" y="140" width="80" height="40" rx="8" fill="${C.batt}" stroke="${C.battL}" stroke-width="3"/>${txt(125,110,"馬達",C.motorL,16)}${txt(240,125,"電池",C.battL,16)}${txt(210,60,"東西貼低、貼在刷背中間",C.ok,20)}${txt(210,90,"偏心物轉的時候不能碰到東西",C.bad,16)}`),
+ test:()=>svg(`${ground(250)}${brush(100,160,1)}${arrow(330,130,400,130)}${txt(210,80,"放在桌上試跑",C.ok,22)}${txt(210,300,"會走 → 去「動不起來」頁調方向",C.txt,16)}`)
+};
+const STEPS=[
+ {fig:"task",title:"先看任務",pts:["用大會給的材料做一台小車","出發前車子要完全停在起跑線後","裁判說開始才能啟動，最先碰到終點的贏","製作時間10分鐘，不能用其他材料"],note:"<b>12/9 會議：</b>兩邊有圍牆，路可能會彎；馬達可能不是震動馬達。",done:"大家都知道要做什麼。"},
+ {fig:"why",title:"一般馬達為什麼不會跑",pts:["震動馬達裡有一塊歪一邊的小鐵片，轉起來車子就一直抖","一般馬達的軸上沒有這塊，只會轉、不會抖","所以要自己在軸上黏一個<b>歪一邊</b>的東西"],calls:["歪一邊才會抖！"],done:"每個人都說得出為什麼要加東西。"},
+ {fig:"wire",title:"先接電，看軸會不會轉",who:"一人拿馬達、一人接電池",pts:["馬達有兩條線（或兩個接點）","一條接電池正極，一條接負極","先不要黏，接上去看軸有沒有轉","不轉：檢查線有沒有接好、電池有沒有電"],note:"<b>待實測：</b>鈕扣電池推不推得動這種馬達，還沒試過。練習先用3號電池盒；比賽當天看大會給什麼電池。",calls:["接好了！","有轉！"],done:"軸會轉。"},
+ {fig:"weight",title:"在軸上黏偏心物",who:"一人黏、一人扶馬達",pts:["把一小塊東西黏在轉軸上，偏向一邊","黏牢：轉起來不會甩掉","偏心物轉的時候，不能碰到馬達外殼或桌面","接電試試：馬達拿在手上應該會抖"],note:"<b>練習用：</b>一小塊黏土或彎過的迴紋針。<b>比賽當天</b>只能用大會給的材料，要從裝飾材料、雙面膠裡找。",calls:["偏一邊！","黏牢！"],done:"拿在手上接電，感覺得到在抖。"},
+ {fig:"brush",title:"刷毛往後倒，車子往前走",pts:["刷毛是斜的，車子每抖一下就往前跳一小步","刷毛往後倒，車子就往前走","刷毛是直的：用手指把刷毛往後梳倒"],calls:["刷毛往後！"],done:"說得出車子會往哪邊走。"},
+ {fig:"build",title:"把馬達和電池貼到刷子上",who:"一人貼、一人看偏心物有沒有卡到",pts:["用雙面膠把馬達、電池貼在刷背上","東西貼低一點，比較不會翻","偏心物要懸空，轉的時候不能碰到刷子","電線貼牢，不要甩來甩去"],calls:["貼低！","不要卡！"],done:"接上電，車子在桌上會抖。"},
+ {fig:"test",title:"放在桌上試跑",pts:["放平、接電，看車子會不會往前走","會走：去「動不起來」頁看怎麼調方向","不會走：照「動不起來」頁從第1列查"],calls:["試跑！"],done:"車子會自己往前走。今天的目標達成。"}
+];
+const FIX=[
+ ["軸不轉","線、電池","重接兩條線；換一顆電池；電池盒的電池方向放對"],
+ ["軸會轉，車不抖","偏心物","偏心物太小或黏在正中間：改大一點、更偏一邊"],
+ ["偏心物甩掉或卡住","黏法、位置","重新黏牢；讓它懸空，轉的時候碰不到東西"],
+ ["會抖但原地打轉、亂跳","刷毛、馬達位置","用手指把刷毛往後梳倒，或把馬達移到前面"],
+ ["一直偏同一邊","轉的方向","兩條線對調，馬達反轉，偏的方向就相反"],
+ ["還是偏","重量位置","把電池往偏的反方向移一點"],
+ ["會翻倒","重心","東西貼低一點；兩側加裝飾材料做「小翅膀」"]
+];
+const TQ=["鈕扣電池能不能推動130型馬達","用大會給的材料（裝飾材料、雙面膠）能不能做出夠重的偏心物","偏心物大小與車速、翻車的關係","圍牆與彎道：車子撞牆後會不會卡住、要不要做斜的保險桿（祕笈提到被撞時會滑開）"];
+const $=id=>document.getElementById(id);let step=0;
+function show(v){document.querySelectorAll(".view").forEach(s=>s.hidden=(s.id!=="v-"+v));document.querySelectorAll("#nav [data-v]").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v));window.scrollTo(0,0)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-v],[data-go]");if(b)show(b.dataset.v||b.dataset.go)});
+const callBox=c=>c&&c.length?`<div class="calls"><b>口令：</b><br>${c.map(x=>`<span>「${x}」</span>`).join("")}</div>`:"";
+function renderMake(){const n=STEPS.length-1,s=STEPS[step];
+  $("makeBody").innerHTML=`<div class="dots" role="group" aria-label="跳到第幾步">${STEPS.map((x,i)=>`<button type="button" data-step="${i}" aria-current="${i===step}" aria-label="${i?`第${i}步`:"任務"}">${i?i:"看"}</button>`).join("")}</div>
+  <div class="stepcard">${FIG[s.fig]()}
+  <div><div class="stepno">${step?`第${step}步／共${n}步`:"開始之前"}</div><h2>${s.title}</h2>${s.who?`<div class="who">誰做：${s.who}</div>`:""}
+  <ul class="points">${s.pts.map(p=>`<li>${p}</li>`).join("")}</ul>
+  ${s.note?`<div class="note">${s.note}</div>`:""}
+  ${callBox(s.calls)}<div class="done"><b>做到了才往下：</b>${s.done}</div></div></div>
+  <div class="pager"><button class="btn ghost" type="button" data-step="${step-1}" ${step===0?"disabled":""}>上一步</button>
+  ${step<n?`<button class="btn" type="button" data-step="${step+1}">下一步</button>`:`<button class="btn" type="button" data-go="fix">動不起來？</button>`}</div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-step]");if(!b||b.disabled)return;step=Math.max(0,Math.min(STEPS.length-1,+b.dataset.step));renderMake();window.scrollTo(0,0)});
+$("fixBody").innerHTML=FIX.map((r,i)=>`<tr><td>${i+1}. ${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+$("tList").innerHTML=TQ.map(q=>`<li>${q}</li>`).join("");
+renderMake();
+</script>
+</body>
+</html>
